@@ -1,4 +1,10 @@
-require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
+require('dotenv').config({
+  path: fs.existsSync(path.join(__dirname, '..', '.env.local'))
+    ? path.join(__dirname, '..', '.env.local')
+    : path.join(__dirname, '..', '.env')
+});
 const { pool, ensureSchema } = require('./pool');
 
 async function main() {

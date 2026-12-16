@@ -1,5 +1,10 @@
-require('dotenv').config();
 const path = require('path');
+const fs = require('fs');
+require('dotenv').config({
+  path: fs.existsSync(path.join(__dirname, '.env.local'))
+    ? path.join(__dirname, '.env.local')
+    : path.join(__dirname, '.env')
+});
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
