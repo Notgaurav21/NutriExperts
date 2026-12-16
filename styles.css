@@ -832,6 +832,20 @@ section.tight {
   align-items: flex-start;
 }
 
+.product-description {
+  margin: 0 0 var(--s-4);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.product-note {
+  margin: var(--s-3) 0 0;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
 .product-tag {
   font-size: 0.8125rem;
   font-weight: 600;
@@ -885,14 +899,56 @@ section.tight {
 }
 
 .product-coming-soon {
-  background: var(--surface-alt);
-  border: 1.5px dashed var(--border-strong);
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 100% 0%, var(--surface-tint), transparent 48%), var(--surface-alt);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: var(--s-6);
+  padding: clamp(24px, 3vw, 40px);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: var(--s-4);
+  justify-content: center;
+  gap: var(--s-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.coming-soon-art {
+  width: 76px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--warm);
+  box-shadow: var(--shadow-sm);
+}
+
+.coming-soon-art span:nth-child(2) {
+  font-size: 1.75rem;
+}
+
+.coming-soon-copy h3 {
+  max-width: 16ch;
+  margin: var(--s-2) 0;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.15;
+}
+
+.coming-soon-copy > p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.coming-soon-label {
+  color: var(--warm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .coming-soon-list {
@@ -908,6 +964,8 @@ section.tight {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  display: grid;
+  gap: 2px;
   font-size: 0.875rem;
   color: var(--ink-soft);
 }
@@ -916,6 +974,11 @@ section.tight {
   display: block;
   color: var(--ink);
   font-size: 0.9375rem;
+}
+
+.coming-soon-list li span {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
 }
 
 /* ---------- Transformations (Single Combined Image) & Dietitians ---------- */
