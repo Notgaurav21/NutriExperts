@@ -1,116 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | NutriExperts</title>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Contact &amp; Book Consultation | NutriExperts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
-  <nav class="nav">
-  
+  <nav class="nav" aria-label="Primary navigation">
     <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="Nutriexperts Logo" class="logo-img"
-           style="width: 200px; height: 200px;" 
-           data-label="assets/logo.png" data-icon="🥗" data-size="logo"
-           onerror="imgFallback(this)">
+      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="programs.html">Programs</a></li>
-      <li><a href="calculator.html">Free Tools</a></li>
-      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
-    <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Book a consultation</a>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-badge is-empty js-cart-count">0</span>
+      </button>
+      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <div class="more-menu-wrap">
+        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
+        <div class="more-dropdown" role="menu">
+          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
+            <span class="theme-label">Switch to Dark Mode</span>
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <hr class="more-divider">
+          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
+          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
+          <a href="shop.html#products" role="menuitem">Products</a>
+          <a href="account.html#orders" role="menuitem">Order Tracking</a>
+          <a href="contact.html" role="menuitem">Book Consultation</a>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 </header>
 
-<div class="pledge-bar">No medicine. <span>No supplements.</span> Just food that works for you.</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="calculator.html">Calorie Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="account.html">Account &amp; Tracking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
+      <span class="theme-label">Switch to Dark Mode</span>
+    </button>
+  </div>
+</div>
 
-<section class="tight" style="padding-top:64px;">
+<section class="page-hero">
   <div class="wrap">
-    <p class="kicker">Get started</p>
-    <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem);">Book your free first consultation.</h1>
-    <p class="lede">Fill in a few details below and send them to us on WhatsApp. We're available 24×7 and will confirm your slot.</p>
+    <p class="kicker">Consultation</p>
+    <h1>Book a call with a dietitian.</h1>
+    <p class="lede">Submit your details below to save a consultation request, or message us directly on WhatsApp.</p>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap">
     <div class="two-col">
-      <div>
-        <form class="contact-form reveal" onsubmit="return false;">
-          <div class="field-row">
-            <div class="field">
-              <label for="name">Full name</label>
-              <input type="text" id="name" placeholder="Your name" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone number</label>
-              <input type="tel" id="phone" placeholder="+91 98765 43210" required>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" placeholder="you@email.com" required>
-            </div>
-            <div class="field">
-              <label for="interest">I'm interested in</label>
-              <select id="interest">
-                <option>Weight Management</option>
-                <option>Diabetes, Thyroid, Gut &amp; PCOD Care</option>
-                <option>Sports Nutrition</option>
-                <option>Conceiving &amp; Postpartum</option>
-                <option>Not sure yet</option>
-              </select>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="pref-date">Preferred date to talk</label>
-              <input type="date" id="pref-date">
-            </div>
-            <div class="field">
-              <label for="pref-time">Preferred time</label>
-              <input type="time" id="pref-time">
-            </div>
-          </div>
-          <div class="field">
-            <label for="message">Tell us a bit about your goal</label>
-            <textarea id="message" placeholder="E.g. I want to lose weight before my sister's wedding in March, and I travel for work a lot."></textarea>
-          </div>
-          <a href="#" id="wa-send-contact" onclick="sendContactToWhatsApp(event)" class="btn btn-marigold" style="width:100%; justify-content:center; margin-top:8px;">Send these details on WhatsApp</a>
-        </form>
-      </div>
-
-      <div>
-      
-        <ul class="info-list reveal" style="margin-top:0;">
-          
-          <li><strong>Phone (primary)</strong><a href="tel:+919122770481" style="color:inherit; text-decoration:none;">+919122770481</a></li>
-          
-          <li><strong>Phone (Arpana)</strong><a href="tel:+917283077204" style="color:inherit; text-decoration:none;">+917283077204</a></li>
-          
-          <li><strong>WhatsApp</strong><a href="https://wa.me/919122770481" style="color:var(--forest); text-decoration:underline;">Chat with us on WhatsApp</a></li>
-          
-          <li><strong>Email</strong><a href="mailto:nutriexperts17@gmail.com" style="color:inherit; text-decoration:none;">nutriexperts17@gmail.com</a></li>
-          
-          <li><strong>Address</strong>Kartik Oraon Chowk,LS-96 Harmu, Ranchi, Jharkhand</li>
-          <li><strong>Support</strong>Available 24×7, reach out anytime</li>
-        </ul>
-
-        <div class="callout" style="margin-top:32px;">
-          <p style="margin:0;">No medicine, no supplements. Every consultation is about food, habits, and a plan built around your life.</p>
+      <form class="card" id="consultation-form" onsubmit="submitConsultation(event)">
+        <div class="field-row">
+          <div class="field"><label for="name">Full name</label><input type="text" id="name" placeholder="Your name" required></div>
+          <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" placeholder="+91 98765 43210" required></div>
         </div>
+        <div class="field-row">
+          <div class="field"><label for="email">Email</label><input type="email" id="email" placeholder="you@email.com"></div>
+          <div class="field">
+            <label for="interest">I'm interested in</label>
+            <select id="interest">
+              <option>Weight Management</option>
+              <option>Diabetes, Thyroid, Gut &amp; PCOD Care</option>
+              <option>Sports Nutrition</option>
+              <option>Conceiving &amp; Postpartum</option>
+              <option>Product Inquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="pref-date">Preferred date</label><input type="date" id="pref-date"></div>
+          <div class="field"><label for="pref-time">Preferred time</label><input type="time" id="pref-time"></div>
+        </div>
+        <div class="field">
+          <label for="message">Tell us about your goal</label>
+          <textarea id="message" placeholder="Share your health goal, schedule, or questions."></textarea>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="consult-btn">Request Consultation</button>
+          <button type="button" class="btn btn-warm" onclick="sendContactToWhatsApp()">Send via WhatsApp</button>
+        </div>
+        <p class="form-alert" id="contact-alert" role="alert"></p>
+      </form>
 
-        
-        <p style="margin-top:24px; font-size:0.9rem;"><a href="programs.html" style="color:var(--forest); text-decoration:underline;">View pricing &amp; pay via UPI →</a></p>
+      <div>
+        <ul class="info-list">
+          <li><strong>Phone (Primary)</strong><a href="tel:+919122770481">+91 91227 70481</a></li>
+          <li><strong>Phone (Arpana)</strong><a href="tel:+917283077204">+91 72830 77204</a></li>
+          <li><strong>Email</strong><a href="mailto:nutriexperts17@gmail.com">nutriexperts17@gmail.com</a></li>
+          <li><strong>Address</strong>Kartik Oraon Chowk, LS-96 Harmu, Ranchi, Jharkhand</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -119,50 +126,83 @@
 <footer class="site">
   <div class="wrap">
     <div>
-      <h4 style="font-family: var(--serif); font-size:1.3rem; color:var(--white);">NutriExperts</h4>
-      <p style="color:#b9c4b2; font-size:0.9rem; max-width:32ch;">Nutrition guidance from a dedicated dietitian. No medicine, no supplements, just food that works for you.</p>
+      <h4 class="foot-brand">NutriExperts</h4>
+      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
     </div>
-    <div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="shop.html#plans">Diet plans</a>
+      <a href="shop.html#products">Products</a>
+      <a href="account.html#orders">Order tracking</a>
+    </div>
+    <div class="foot-col">
       <h4>Explore</h4>
-      <a href="programs.html">Programs</a>
-      <a href="calculator.html">Free tools</a>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div>
-      <h4>Get started</h4>
-      <a href="contact.html">Book a consultation</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="stories.html">Stories</a>
       <a href="calculator.html">Calorie calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Book consultation</a>
+      <a href="account.html">Client account</a>
     </div>
   </div>
   <div class="foot-bottom">© 2026 NutriExperts. Nutrition guidance provided does not replace medical advice.</div>
 </footer>
 
-<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20book%20a%20consultation" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20book%20a%20consultation" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.36.617 4.66 1.79 6.685L2.667 29.333l6.817-1.787A13.28 13.28 0 0 0 16.004 29.333C23.368 29.333 29.34 23.36 29.34 16S23.368 2.667 16.004 2.667zm7.768 18.818c-.325.913-1.894 1.745-2.62 1.853-.672.1-1.522.142-2.456-.155-.566-.18-1.292-.419-2.22-.82-3.904-1.685-6.453-5.616-6.648-5.875-.195-.26-1.588-2.113-1.588-4.03s1.005-2.86 1.362-3.25c.357-.39.779-.487 1.038-.487.26 0 .52.002.747.013.24.012.561-.091.878.67.325.78 1.104 2.695 1.201 2.89.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.508-.585.682-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.17 2.7 1.491 1.33 2.747 1.742 3.137 1.937.39.195.617.163.844-.098.228-.26.974-1.137 1.234-1.527.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.662 1.267.39.195.65.293.747.455.098.163.098.943-.227 1.856z"/></svg>
+</a>
 
 <script>
-function sendContactToWhatsApp(e) {
+async function submitConsultation(e) {
   e.preventDefault();
-  const name = document.getElementById('name').value || 'Not provided';
-  const phone = document.getElementById('phone').value || 'Not provided';
-  const email = document.getElementById('email').value || 'Not provided';
-  const interest = document.getElementById('interest').value;
-  const date = document.getElementById('pref-date').value || 'Not specified';
-  const time = document.getElementById('pref-time').value || 'Not specified';
-  const message = document.getElementById('message').value || 'Not provided';
+  const alertEl = document.getElementById('contact-alert');
+  const btn = document.getElementById('consult-btn');
+  const payload = {
+    name: document.getElementById('name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim(),
+    interest: document.getElementById('interest').value,
+    date: document.getElementById('pref-date').value,
+    time: document.getElementById('pref-time').value,
+    message: document.getElementById('message').value.trim()
+  };
 
-  if (!document.getElementById('name').value || !document.getElementById('phone').value) {
-    alert('Please add at least your name and phone number first.');
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+
+  try {
+    await apiFetch('/api/consultations', {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    alertEl.textContent = 'Consultation request saved! Our dietitian will contact you soon.';
+    alertEl.className = 'form-alert success show';
+    document.getElementById('consultation-form').reset();
+  } catch (err) {
+    alertEl.textContent = err.message;
+    alertEl.className = 'form-alert show';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Request Consultation';
+  }
+}
+
+function sendContactToWhatsApp() {
+  const nameVal = document.getElementById('name').value.trim();
+  const phoneVal = document.getElementById('phone').value.trim();
+  const alertEl = document.getElementById('contact-alert');
+  if (!nameVal || !phoneVal) {
+    alertEl.textContent = 'Please add your name and phone number first.';
+    alertEl.className = 'form-alert show';
     return;
   }
-
-  const msg = `Hi NutriExperts, I'd like to book a consultation.\n\n`
-    + `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\n`
-    + `Interested in: ${interest}\n`
-    + `Preferred date: ${date}\nPreferred time: ${time}\n`
-    + `Goal: ${message}`;
+  const msg = 'Hi NutriExperts, I would like to book a consultation.\n\n'
+    + 'Name: ' + nameVal + '\nPhone: ' + phoneVal
+    + '\nInterested in: ' + document.getElementById('interest').value
+    + '\nGoal: ' + (document.getElementById('message').value.trim() || 'Not specified');
   openWhatsApp('919122770481', msg);
 }
 </script>

@@ -1,376 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NutriExperts | Nutrition guidance from a real dietitian</title>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NutriExperts | Clinical Dietitians &amp; Food-First Nutrition</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
-  <nav class="nav">
- 
+  <nav class="nav" aria-label="Primary navigation">
     <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="Nutriexperts Logo" class="logo-img" style="width: 200px; height: 200px;"
-           data-label="assets/logo.png" data-icon="🥗" data-size="logo"
+      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img"
+           data-label="assets/logo.png" data-icon="🥗"
            onerror="imgFallback(this)">
     </a>
+
     <ul class="nav-links">
       <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="programs.html">Programs</a></li>
-      <li><a href="calculator.html">Free Tools</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
-    <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Book a consultation</a>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-badge is-empty js-cart-count">0</span>
+      </button>
+      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+
+      <!-- Right-side Three-Dot Menu -->
+      <div class="more-menu-wrap">
+        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
+        <div class="more-dropdown" role="menu">
+          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
+            <span class="theme-label">Switch to Dark Mode</span>
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <hr class="more-divider">
+          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
+          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
+          <a href="shop.html#products" role="menuitem">Products</a>
+          <a href="account.html#orders" role="menuitem">Order Tracking</a>
+          <a href="contact.html" role="menuitem">Book Consultation</a>
+        </div>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </nav>
 </header>
 
-<div class="pledge-bar">No medicine. <span>No supplements.</span> Just food that works for you.</div>
-
-<section class="hero">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="kicker">Personal nutrition, from a real dietitian</p>
-      <h1>Eat well without guesswork.</h1>
-      <p class="lede">NutriExperts pairs you with a dedicated dietitian who builds a plan around your body, your schedule, and the food you actually eat. No medicine, no supplements, no crash diets, just guidance that adjusts as you do.</p>
-      <div class="btn-row">
-        <a href="calculator.html" class="btn btn-marigold">Check your calorie needs for free</a>
-        <a href="contact.html" class="btn btn-ghost">Talk to a dietitian</a>
-      </div>
-      <div class="badge-row">
-        <span class="badge-pill">Available 24×7 for support</span>
-        <span class="badge-pill">No medicine, no supplements</span>
-        <span class="badge-pill">Indian-food friendly plans</span>
-      </div>
-    </div>
-    <div class="plate">
-      <div class="plate-stat">
-        <span class="num" style="font-size:3.8rem;" data-count-to="12000" data-suffix="+">12,000+</span>
-        <span class="label" style="font-size:0.8rem;">plans built for our clients</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="stat-row reveal-group">
-    <div class="stat reveal"><span class="num" data-count-to="4.8" data-decimals="1" data-suffix="/5">4.8/5</span><span class="label">average client rating</span></div>
-    <div class="stat reveal"><span class="num" data-count-to="89" data-suffix="%">89%</span><span class="label">reach their 90-day goal</span></div>
-    <div class="stat reveal"><span class="num" data-count-to="4" data-suffix="">4</span><span class="label">specialised care programs</span></div>
-    <div class="stat reveal"><span class="num">24×7</span><span class="label">support, always reachable</span></div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="calculator.html">Calorie Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="account.html">Account &amp; Tracking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
+      <span class="theme-label">Switch to Dark Mode</span>
+    </button>
   </div>
 </div>
 
-<section>
+<!-- HERO (Left-aligned, clean, no sample meal card, no fake numbers) -->
+<section class="hero">
   <div class="wrap">
-    <p class="kicker">Why NutriExperts</p>
-    <h2>A plan that fits your life, not the other way round.</h2>
-    <div class="why-grid reveal-group">
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>Personalized plans</h3>
-        <p>Built around your lifestyle, food preferences, and goals, not a generic chart.</p>
+    <div class="hero-inner">
+      <p class="kicker">Personal clinical nutrition</p>
+      <h1>Eat real Indian food. Work directly with a dietitian.</h1>
+      <p class="lede">NutriExperts builds practical meal plans around your health goals, medical conditions, and home kitchen—with zero medicine, zero supplements, and regular weekly check-ins.</p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn btn-primary">Explore Shop</a>
+        <a href="contact.html" class="btn btn-ghost">Book Consultation</a>
       </div>
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>No medicine, no supplements</h3>
-        <p>We work with food and habits, not pills or powders.</p>
-      </div>
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>Regular follow-ups</h3>
-        <p>We don't hand you a diet chart and disappear. Check-ins keep you on track.</p>
-      </div>
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>Indian food friendly</h3>
-        <p>Enjoy the food you already cook and love, adjusted to work for your goal.</p>
-      </div>
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>Progress monitoring</h3>
-        <p>Your plan evolves with your weight, energy, and results, so nothing stays static.</p>
-      </div>
-      <div class="why-card reveal">
-        <span class="mark">✦</span>
-        <h3>24×7 support</h3>
-        <p>Questions don't wait for office hours, so neither do we.</p>
+      <div class="hero-pillars">
+        <div class="hero-pillar">
+          <strong>1-on-1 Dietitian</strong>
+          <span>Tailored plans with regular follow-ups</span>
+        </div>
+        <div class="hero-pillar">
+          <strong>Home-Kitchen Friendly</strong>
+          <span>Built around dal, roti, rice &amp; sabzi</span>
+        </div>
+        <div class="hero-pillar">
+          <strong>No Medicine or Shakes</strong>
+          <span>100% whole-food habit guidance</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
-
-<section class="tight">
+<!-- SHOP PREVIEW: SECTION 1 (DIET PLANS) -->
+<section class="tight" id="shop">
   <div class="wrap">
-    <p class="kicker">Meet your dietitians</p>
-    <h2 style="font-size:1.8rem;">The people behind your plan.</h2>
-    <div class="dietitian-grid reveal-group">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="kicker">Diet Plans</p>
+        <h2>Structured programs for your goal.</h2>
+      </div>
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <button type="button" class="active" onclick="setBilling('monthly', this)">Monthly</button>
+        <button type="button" onclick="setBilling('quarterly', this)">3-Month</button>
+      </div>
+    </div>
 
-      <div class="dietitian-card reveal">
-        <div class="dietitian-photo-wrap">
-          <img src="assets/dietitian.jpg"
-               alt="Dt. Arpana Rani"
-               data-label="assets/dietitian.jpg"
-               data-icon="🧑‍⚕️"
-               data-sub="Add a portrait photo here"
+    <div class="grid-2" style="margin-top:32px;">
+      <article class="plan-card featured js-buy-card"
+               data-item-id="plan-weight"
+               data-item-name="Weight Management Diet Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="Monthly Plan"
+               data-item-price="2500">
+        <div class="pc-top">
+          <span class="pc-idx">01</span>
+          <span class="pc-tag">Weight Management</span>
+        </div>
+        <h3>Weight Management</h3>
+        <p class="pc-desc">Calorie- and habit-based meal planning built around foods you already cook, with weekly adjustments.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price" data-price-monthly="₹2,500" data-unit-monthly="/ month" data-num-monthly="2500" data-price-quarterly="₹7,000" data-unit-quarterly="/ 3 months" data-num-quarterly="7000">
+              <span class="price-val">₹2,500</span> <span class="per">/ month</span>
+            </div>
+            <div class="pc-save">3-month option: ₹7,000</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="plan-card js-buy-card"
+               data-item-id="plan-clinical"
+               data-item-name="Diabetes, Thyroid, Gut & PCOD Diet Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="Monthly Plan"
+               data-item-price="2800">
+        <div class="pc-top">
+          <span class="pc-idx">02</span>
+          <span class="pc-tag">Clinical Care</span>
+        </div>
+        <h3>Diabetes, Thyroid, Gut &amp; PCOD Care</h3>
+        <p class="pc-desc">Condition-aware meal timing and food pairing designed to complement your doctor's treatment.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price" data-price-monthly="₹2,800" data-unit-monthly="/ month" data-num-monthly="2800" data-price-quarterly="₹8,000" data-unit-quarterly="/ 3 months" data-num-quarterly="8000">
+              <span class="price-val">₹2,800</span> <span class="per">/ month</span>
+            </div>
+            <div class="pc-save">3-month option: ₹8,000</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p style="margin-top:24px;"><a href="shop.html" class="btn btn-ghost btn-sm">View all 4 diet plans &amp; shop details →</a></p>
+  </div>
+</section>
+
+<!-- =========================================================================
+     SHOP PREVIEW: SECTION 2 (PRODUCTS — 1 EDITABLE PLACEHOLDER + COMING SOON)
+     HOW TO EDIT THIS PRODUCT:
+     1. Update data-item-id, data-item-name, data-item-variant, data-item-price
+     2. Replace assets/product-1.jpg with your product image
+     3. Update the visible title, description, highlights, price, and pack size
+     ========================================================================= -->
+<section class="tight section-alt" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Products</p>
+      <h2>Whole-food kitchen essentials.</h2>
+      <p class="lede">One curated product available now, with more food-first essentials coming soon.</p>
+    </div>
+
+    <div class="product-showcase">
+      <!-- EDIT PRODUCT PLACEHOLDER HERE -->
+      <article class="product-card-main js-buy-card"
+               data-item-id="prod-1"
+               data-item-name="[Product Name — e.g. Roasted Millet & Seed Mix]"
+               data-item-category="Product"
+               data-item-variant="[Pack Size — e.g. 400g Jar]"
+               data-item-price="499">
+        <div class="product-media">
+          <img src="assets/product1.jpg"
+               alt="[Product Name placeholder]"
+               data-label="assets/product-1.jpg"
+               data-icon="🌾"
+               data-sub="Edit product photo (index.html & shop.html)"
                onerror="imgFallback(this)">
         </div>
+        <div class="product-info">
+          <span class="product-tag">Available Now · Editable Placeholder</span>
+          <h3>[Product Name — e.g. Roasted Millet &amp; Seed Mix]</h3>
+          <p style="color:var(--ink-soft);font-size:0.9375rem;">[Short description: Add 1–2 sentences about the ingredients and how it fits into daily meals.]</p>
+          <ul class="product-specs">
+            <li>[Ingredient / quality highlight 1]</li>
+            <li>[Portion / nutrition highlight 2]</li>
+          </ul>
+          <div class="product-price-row">
+            <span class="product-price">₹499</span>
+            <span class="product-pack">[Pack Size — e.g. 400g Jar]</span>
+          </div>
+          <div class="product-actions">
+            <div class="field" style="width:80px;margin:0;">
+              <input type="number" class="js-qty-input" value="1" min="1" max="20" aria-label="Quantity">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="product-coming-soon">
+        <div>
+          <span class="product-tag" style="color:var(--warm);">More coming soon</span>
+          <h3 style="margin-bottom:8px;">More products coming soon</h3>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- GENUINE CLINICAL TEAM & LARGE REAL MEALS -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Your Dietitian</p>
+      <h2>Guided by real clinical experience.</h2>
+    </div>
+    <div class="dietitian-card" style="margin-top:24px;max-width:680px;">
+      <div class="dietitian-photo-wrap">
+        <img src="assets/dietitian.jpg" alt="Dt. Arpana Rani" data-label="assets/dietitian.jpg" data-icon="🧑‍⚕️" onerror="imgFallback(this)">
+      </div>
+      <div>
         <h3>Dt. Arpana Rani</h3>
         <p class="dietitian-role">M.Sc. Clinical Nutrition</p>
-        <p>4 years of experience in weight management, PCOD, diabetes and thyroid care. Her approach is food first, with no medicine or supplements.</p>
-        <div class="tag-list" style="margin-top:8px;">
-          <span class="tag">Weight Management</span>
-          <span class="tag">PCOD PCOS</span>
-          <span class="tag">Diabetes and Thyroid</span>
-        </div>
-      </div>
-
-    
-      <div class="dietitian-card reveal">
-        <div class="dietitian-photo-wrap">
-          <img src="assets/dietitian-2.jpg"
-               alt="Sourav Pandey"
-               data-label="assets/dietitian-2.jpg"
-               data-icon="🧑‍⚕️"
-               data-sub="Add a portrait photo here"
-               onerror="imgFallback(this)">
-        </div>
-        <h3>[Second Dietitian Name]</h3>
-        <p class="dietitian-role">[Qualification, e.g. RD, M.Sc. Nutrition]</p>
-        <p>[Write 2 to 3 sentences here: years of experience, areas of focus, and their approach to working with clients.]</p>
-        <div class="tag-list" style="margin-top:8px;">
-          <span class="tag">[Specialisation 1]</span>
-          <span class="tag">[Specialisation 2]</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="tight">
-  <div class="wrap">
-    <p class="kicker">Real results</p>
-    <h2 style="font-size:1.8rem;">Before and after, with their permission.</h2>
-    <div class="transform-grid reveal-group">
-
-      <div class="transform-card reveal">
-        <div class="transform-images">
-          <div class="ta-img">
-            <span class="ta-label">Before</span>
-            <img src="assets/transform-1-before.jpg" alt="[Client name] before" data-label="assets/transform-1-before.jpg" data-icon="📷" data-sub="Add a before photo" onerror="imgFallback(this)">
-          </div>
-          <div class="ta-img">
-            <span class="ta-label">After</span>
-            <img src="assets/transform-1-after.jpg" alt="[Client name] after" data-label="assets/transform-1-after.jpg" data-icon="📷" data-sub="Add an after photo" onerror="imgFallback(this)">
-          </div>
-        </div>
-        <div class="transform-meta">
-          <h3>[Client Name]</h3>
-          <p class="result">[XX kg] to [YY kg], [Z months]</p>
-          <p class="note">Weight Management program. Shared with the client's permission.</p>
-        </div>
-      </div>
-
-      <div class="transform-card reveal">
-        <div class="transform-images">
-          <div class="ta-img">
-            <span class="ta-label">Before</span>
-            <img src="assets/transform-2-before.jpg" alt="[Client name] before" data-label="assets/transform-2-before.jpg" data-icon="📷" data-sub="Add a before photo" onerror="imgFallback(this)">
-          </div>
-          <div class="ta-img">
-            <span class="ta-label">After</span>
-            <img src="assets/transform-2-after.jpg" alt="[Client name] after" data-label="assets/transform-2-after.jpg" data-icon="📷" data-sub="Add an after photo" onerror="imgFallback(this)">
-          </div>
-        </div>
-        <div class="transform-meta">
-          <h3>[Client Name]</h3>
-          <p class="result">[XX kg] to [YY kg], [Z months]</p>
-          <p class="note">Diabetes, Thyroid, Gut &amp; PCOD Care program. Shared with the client's permission.</p>
-        </div>
-      </div>
-
-      <div class="transform-card reveal">
-        <div class="transform-images">
-          <div class="ta-img">
-            <span class="ta-label">Before</span>
-            <img src="assets/transform-3-before.jpg" alt="[Client name] before" data-label="assets/transform-3-before.jpg" data-icon="📷" data-sub="Add a before photo" onerror="imgFallback(this)">
-          </div>
-          <div class="ta-img">
-            <span class="ta-label">After</span>
-            <img src="assets/transform-3-after.jpg" alt="[Client name] after" data-label="assets/transform-3-after.jpg" data-icon="📷" data-sub="Add an after photo" onerror="imgFallback(this)">
-          </div>
-        </div>
-        <div class="transform-meta">
-          <h3>[Client Name]</h3>
-          <p class="result">[XX kg] to [YY kg], [Z months]</p>
-          <p class="note">Sports Nutrition program. Shared with the client's permission.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="tight">
-  <div class="wrap">
-    <p class="kicker">What your plate could look like</p>
-    <h2 style="font-size:1.8rem;">Real Indian meals, planned around your goal.</h2>
-    <div class="food-grid reveal-group">
-        <div class="food-item reveal">
-          <img src="assets/food-1.jpg" alt="[Meal 1 name]" data-label="assets/food-1.jpg" data-icon="🍛" data-sub="Add a meal photo" onerror="imgFallback(this)">
-        </div>
-        <div class="food-item reveal">
-          <img src="assets/food-2.jpg" alt="[Meal 2 name]" data-label="assets/food-2.jpg" data-icon="🥗" data-sub="Add a meal photo" onerror="imgFallback(this)">
-        </div>
-        <div class="food-item reveal">
-          <img src="assets/food-3.jpg" alt="[Meal 3 name]" data-label="assets/food-3.jpg" data-icon="🍲" data-sub="Add a meal photo" onerror="imgFallback(this)">
-        </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="kicker">How it starts</p>
-    <h2>From first message to first meal plan, in four steps.</h2>
-    <div class="steps reveal-group">
-      <div class="step reveal">
-        <div class="n">01</div>
-        <h3>Tell us where you're starting</h3>
-        <p>A short health and lifestyle questionnaire, no clinic visit required.</p>
-      </div>
-      <div class="step reveal">
-        <div class="n">02</div>
-        <h3>Get on a call with your dietitian</h3>
-        <p>A real conversation about your goals, routine, and food habits.</p>
-      </div>
-      <div class="step reveal">
-        <div class="n">03</div>
-        <h3>Receive your custom plan</h3>
-        <p>Built around food you already eat, with swaps you'll actually keep.</p>
-      </div>
-      <div class="step reveal">
-        <div class="n">04</div>
-        <h3>Adjust it weekly</h3>
-        <p>Check-ins and plan updates as your weight, energy, and life change.</p>
+        <p style="font-size:0.9375rem;color:var(--ink-soft);margin:0;">4 years of experience in weight management, PCOD, diabetes, and thyroid care using a strictly food-first approach.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section>
+<section class="tight section-alt">
   <div class="wrap">
-    <div class="two-col">
-      <div>
-        <p class="kicker">Programs</p>
-        <h2>Plans for specific goals, not generic advice.</h2>
-        <p class="lede" style="margin-top:16px;">Whether you're managing a condition or training for something, your plan is designed around it, with no medicine or supplements involved.</p>
-        <a href="programs.html" class="btn btn-ghost" style="margin-top:12px;">See all programs</a>
-      </div>
-      <div>
-        <div class="menu-list" style="margin-top:0;">
-          <div class="menu-item">
-            <div></div>
-            <div class="mi-name"><h3>Weight Management</h3><p>Sustainable loss through food, not restriction.</p></div>
-            <div class="mi-tag">Most popular</div>
-          </div>
-          <div class="menu-item">
-            <div></div>
-            <div class="mi-name"><h3>Diabetes, Thyroid, Gut &amp; PCOD Care</h3><p>Condition-aware meal plans built around your routine.</p></div>
-            <div class="mi-tag">Clinical support</div>
-          </div>
-          <div class="menu-item">
-            <div></div>
-            <div class="mi-name"><h3>Conceiving &amp; Postpartum</h3><p>A 100-day nutrition plan for before and after birth.</p></div>
-            <div class="mi-tag">100 days</div>
-          </div>
-        </div>
-      </div>
+    <div class="section-head">
+      <p class="kicker">Everyday Meals</p>
+      <h2>Real plates from client kitchens.</h2>
     </div>
-  </div>
-</section>
-
-<section class="tight">
-  <div class="wrap">
-    <p class="kicker">Conditions we support</p>
-    <h2 style="font-size:1.8rem;">Nutrition support for:</h2>
-    <div class="tag-list" style="margin-top:24px;">
-      <span class="tag">Weight Management</span>
-      <span class="tag">Diabetes</span>
-      <span class="tag">Thyroid</span>
-      <span class="tag">PCOD / PCOS</span>
-      <span class="tag">Gut &amp; Digestive Health</span>
-      <span class="tag">Sports Performance</span>
-      <span class="tag">Conceiving &amp; Postpartum</span>
-    </div>
-    <p style="margin-top:20px; font-size:0.88rem; color:var(--ink-soft);">Nutrition support only. This does not replace medical treatment, so please continue any prescribed medication and consult your doctor for diagnosis and treatment.</p>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section>
-  <div class="wrap">
-    <p class="kicker">Myth vs fact</p>
-    <h2>Nutrition myths we want you to stop believing.</h2>
-    <div class="myth-grid reveal-group">
-      <div class="myth-row reveal">
-        <div class="myth"><span class="myth-tag">MYTH</span><p>Carbs make you fat.</p></div>
-        <div class="fact"><span class="myth-tag">FACT</span><p>Your overall diet and portions matter far more than any single food group.</p></div>
+    <div class="grid-3" style="margin-top:24px;">
+      <div class="food-item food-item-lg">
+        <img src="assets/food-1.jpg" alt="Vegetable poha with cucumber and curd" data-label="assets/food-1.jpg" onerror="imgFallback(this)">
       </div>
-      <div class="myth-row reveal">
-        <div class="myth"><span class="myth-tag">MYTH</span><p>You need supplements to lose weight.</p></div>
-        <div class="fact"><span class="myth-tag">FACT</span><p>A well-planned diet can meet most people's nutrient needs on its own.</p></div>
+      <div class="food-item food-item-lg">
+        <img src="assets/food-2.jpg" alt="Besan chilla with mint chutney and cucumber" data-label="assets/food-2.jpg" onerror="imgFallback(this)">
       </div>
-      <div class="myth-row reveal">
-        <div class="myth"><span class="myth-tag">MYTH</span><p>Rice and roti must be avoided to lose weight.</p></div>
-        <div class="fact"><span class="myth-tag">FACT</span><p>Portion size and what you pair it with matter more than cutting it out completely.</p></div>
+      <div class="food-item food-item-lg">
+        <img src="assets/food-3.jpg" alt="Idli dosa sambar balanced meal" data-label="assets/food-3.jpg" onerror="imgFallback(this)">
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="quote-strip">
-  <div class="wrap">
-    <blockquote class="reveal">"I didn't have to give up dal-chawal or my evening chai. The plan just fit into my actual routine, and the check-ins kept me honest."</blockquote>
-    <cite>Samiran, Weight Management program</cite>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <p class="kicker">Questions</p>
-    <h2>Frequently asked questions</h2>
-    <div class="faq-list reveal-group">
-      <details class="faq-item reveal">
-        <summary>Do I need to stop eating rice or roti?</summary>
-        <p>No. We work with the food you already eat and adjust portions and pairing, not cut out entire food groups.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Do you prescribe medicine or supplements?</summary>
-        <p>No, NutriExperts is food and habit based. No medicine, no supplements. If you're on prescribed medication, keep taking it and stay in touch with your doctor.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Can I follow the plan while travelling or eating out?</summary>
-        <p>Yes. Your dietitian builds in flexibility for travel days and eating out from the start.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>How often will I get a follow-up?</summary>
-        <p>Regular check-ins are part of every plan, with adjustments made as your progress changes.</p>
-      </details>
-      <details class="faq-item reveal">
-        <summary>Is this suitable for diabetes, thyroid, or PCOD?</summary>
-        <p>Yes, we offer a dedicated Diabetes, Thyroid, Gut &amp; PCOD Care program. It works alongside your doctor's treatment, not instead of it.</p>
-      </details>
     </div>
   </div>
 </section>
@@ -378,28 +285,34 @@
 <footer class="site">
   <div class="wrap">
     <div>
-      <h4 style="font-family: var(--serif); font-size:1.3rem; color:var(--white);">NutriExperts</h4>
-      <p style="color:#b9c4b2; font-size:0.9rem; max-width:32ch;">Nutrition guidance from a dedicated dietitian. No medicine, no supplements, just food that works for you.</p>
+      <h4 class="foot-brand">NutriExperts</h4>
+      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
     </div>
-    <div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="shop.html#plans">Diet plans</a>
+      <a href="shop.html#products">Products</a>
+      <a href="account.html#orders">Order tracking</a>
+    </div>
+    <div class="foot-col">
       <h4>Explore</h4>
-      <a href="programs.html">Programs</a>
-      <a href="calculator.html">Free tools</a>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div>
-      <h4>Get started</h4>
-      <a href="contact.html">Book a consultation</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="stories.html">Stories</a>
       <a href="calculator.html">Calorie calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Book consultation</a>
+      <a href="account.html">Client account</a>
     </div>
   </div>
   <div class="foot-bottom">© 2026 NutriExperts. Nutrition guidance provided does not replace medical advice.</div>
 </footer>
 
-<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20know%20more" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20know%20more" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.36.617 4.66 1.79 6.685L2.667 29.333l6.817-1.787A13.28 13.28 0 0 0 16.004 29.333C23.368 29.333 29.34 23.36 29.34 16S23.368 2.667 16.004 2.667zm7.768 18.818c-.325.913-1.894 1.745-2.62 1.853-.672.1-1.522.142-2.456-.155-.566-.18-1.292-.419-2.22-.82-3.904-1.685-6.453-5.616-6.648-5.875-.195-.26-1.588-2.113-1.588-4.03s1.005-2.86 1.362-3.25c.357-.39.779-.487 1.038-.487.26 0 .52.002.747.013.24.012.561-.091.878.67.325.78 1.104 2.695 1.201 2.89.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.508-.585.682-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.17 2.7 1.491 1.33 2.747 1.742 3.137 1.937.39.195.617.163.844-.098.228-.26.974-1.137 1.234-1.527.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.662 1.267.39.195.65.293.747.455.098.163.098.943-.227 1.856z"/></svg>
+</a>
 
 </body>
 </html>

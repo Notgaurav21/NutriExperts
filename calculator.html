@@ -1,144 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Calorie &amp; BMI Calculator | NutriExperts</title>
-<link rel="stylesheet" href="styles.css">
-<script src="script.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calorie &amp; BMI Calculator | NutriExperts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
-  <nav class="nav">
- 
+  <nav class="nav" aria-label="Primary navigation">
     <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="Nutriexperts Logo" class="logo-img"
-           style="width: 200px; height: 200px;" 
-           data-label="assets/logo.png" data-icon="🥗" data-size="logo"
-           onerror="imgFallback(this)">
+      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
     </a>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="programs.html">Programs</a></li>
-      <li><a href="calculator.html" class="active">Free Tools</a></li>
-      <li><a href="contact.html">Contact</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
     </ul>
-    <div class="nav-cta">
-      <a href="contact.html" class="btn btn-primary">Book a consultation</a>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-badge is-empty js-cart-count">0</span>
+      </button>
+      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <div class="more-menu-wrap">
+        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
+        <div class="more-dropdown" role="menu">
+          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
+            <span class="theme-label">Switch to Dark Mode</span>
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <hr class="more-divider">
+          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
+          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
+          <a href="shop.html#products" role="menuitem">Products</a>
+          <a href="account.html#orders" role="menuitem">Order Tracking</a>
+          <a href="contact.html" role="menuitem">Book Consultation</a>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
 </header>
 
-<div class="pledge-bar">No medicine. <span>No supplements.</span> Just food that works for you.</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="calculator.html">Calorie Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="account.html">Account &amp; Tracking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
+      <span class="theme-label">Switch to Dark Mode</span>
+    </button>
+  </div>
+</div>
 
-<section class="tight" style="padding-top:64px;">
+<section class="page-hero">
   <div class="wrap">
     <p class="kicker">Free tool</p>
-    <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem);">What does your body actually need?</h1>
-    <p class="lede">Enter your details for an estimate of your daily calorie needs, BMI, and a starting macro split. This is a starting point. Your dietitian will refine it around your goals.</p>
+    <h1>Calorie &amp; BMI Estimator.</h1>
+    <p class="lede">Estimate your daily calorie requirement and starting macro split using the Mifflin-St Jeor equation.</p>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap">
     <div class="two-col">
-      <div>
-        <div class="calc-box">
-          <div class="unit-toggle">
-            <button type="button" id="unit-metric" class="active" onclick="setUnit('metric')">Metric</button>
-            <button type="button" id="unit-imperial" onclick="setUnit('imperial')">Imperial</button>
+      <div class="card">
+        <div class="billing-toggle" style="margin-bottom:20px;">
+          <button type="button" id="unit-metric" class="active" onclick="setUnit('metric')">Metric</button>
+          <button type="button" id="unit-imperial" onclick="setUnit('imperial')">Imperial</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="age">Age</label><input type="number" id="age" placeholder="28" min="14" max="90"></div>
+          <div class="field"><label for="sex">Sex</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="height">Height <span id="height-unit">(cm)</span></label><input type="number" id="height" placeholder="170" step="0.1"></div>
+          <div class="field"><label for="weight">Weight <span id="weight-unit">(kg)</span></label><input type="number" id="weight" placeholder="68" step="0.1"></div>
+        </div>
+
+        <div class="field">
+          <label for="activity">Activity level</label>
+          <select id="activity">
+            <option value="1.2">Sedentary (little to no exercise)</option>
+            <option value="1.375" selected>Light (exercise 1–3 days/week)</option>
+            <option value="1.55">Moderate (exercise 3–5 days/week)</option>
+            <option value="1.725">Active (exercise 6–7 days/week)</option>
+            <option value="1.9">Very active (physical job or 2x/day training)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="goal">Goal</label>
+          <select id="goal">
+            <option value="lose">Lose weight</option>
+            <option value="maintain" selected>Maintain weight</option>
+            <option value="gain">Gain weight / build muscle</option>
+          </select>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-full" onclick="calculate()">Calculate</button>
+        <p class="form-alert" id="calc-error" role="alert"></p>
+
+        <div class="calc-result" id="result">
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+            <span style="font-family:var(--serif);font-size:2.25rem;font-weight:700;" id="calorie-out">0</span>
+            <span style="color:var(--ink-soft);">calories / day</span>
+            <span class="product-tag" id="bmi-cat" style="margin:0;">BMI</span>
           </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="age">Age</label>
-              <input type="number" id="age" placeholder="28" min="14" max="90">
-            </div>
-            <div class="field">
-              <label for="sex">Sex</label>
-              <select id="sex">
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-              </select>
-            </div>
+          <div class="macro-row">
+            <div class="macro"><div class="amt" id="protein-out">0g</div><div class="lbl">Protein</div></div>
+            <div class="macro"><div class="amt" id="carbs-out">0g</div><div class="lbl">Carbs</div></div>
+            <div class="macro"><div class="amt" id="fat-out">0g</div><div class="lbl">Fat</div></div>
+            <div class="macro"><div class="amt" id="bmi-out">0</div><div class="lbl">BMI</div></div>
           </div>
-
-          <div class="field-row">
-            <div class="field">
-              <label for="height">Height <span id="height-unit">(cm)</span></label>
-              <input type="number" id="height" placeholder="170">
-            </div>
-            <div class="field">
-              <label for="weight">Weight <span id="weight-unit">(kg)</span></label>
-              <input type="number" id="weight" placeholder="68">
-            </div>
-          </div>
-
-          <div class="field-row" style="grid-template-columns: 1fr;">
-            <div class="field">
-              <label for="activity">Activity level</label>
-              <select id="activity">
-                <option value="1.2">Sedentary (little to no exercise)</option>
-                <option value="1.375" selected>Light (exercise 1–3 days/week)</option>
-                <option value="1.55">Moderate (exercise 3–5 days/week)</option>
-                <option value="1.725">Active (exercise 6–7 days/week)</option>
-                <option value="1.9">Very active (physical job or 2x/day training)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field-row" style="grid-template-columns: 1fr;">
-            <div class="field">
-              <label for="goal">Goal</label>
-              <select id="goal">
-                <option value="lose">Lose weight</option>
-                <option value="maintain" selected>Maintain weight</option>
-                <option value="gain">Gain weight / build muscle</option>
-              </select>
-            </div>
-          </div>
-
-          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="calculate()">Calculate my needs</button>
-
-          <div class="calc-result" id="result">
-            <span class="big" id="calorie-out">0</span>
-            <span style="font-family: var(--sans); color: var(--ink-soft); font-size:0.95rem;">calories / day</span>
-            <span class="cat" id="bmi-cat">BMI</span>
-
-            <div class="macro-row">
-              <div class="macro"><div class="amt" id="protein-out">0g</div><div class="lbl">Protein</div></div>
-              <div class="macro"><div class="amt" id="carbs-out">0g</div><div class="lbl">Carbs</div></div>
-              <div class="macro"><div class="amt" id="fat-out">0g</div><div class="lbl">Fat</div></div>
-              <div class="macro"><div class="amt" id="bmi-out">0</div><div class="lbl">BMI</div></div>
-            </div>
-
-            <div class="lead-capture">
-              <p class="hint">Want a dietitian to review this? Add your name and number and send it straight to us on WhatsApp.</p>
-              <div class="field-row">
-                <div class="field">
-                  <label for="lead-name">Your name</label>
-                  <input type="text" id="lead-name" placeholder="Your name">
-                </div>
-                <div class="field">
-                  <label for="lead-phone">Phone number</label>
-                  <input type="tel" id="lead-phone" placeholder="+91 98765 43210">
-                </div>
-              </div>
-              <a href="#" id="wa-send" onclick="sendToWhatsApp(event)" class="btn btn-primary" style="width:100%; justify-content:center; margin-top:6px;">Send my results on WhatsApp</a>
-            </div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="shop.html#plans" class="btn btn-warm btn-sm">Choose a Diet Plan</a>
+            <a href="account.html" class="btn btn-ghost btn-sm">Save in Account</a>
           </div>
         </div>
       </div>
 
       <div>
-        <p class="kicker">Why this isn't the full picture</p>
-        <h2 style="font-size:1.8rem;">A calculator gives you a number. A dietitian gives you a plan.</h2>
-        <p class="lede" style="margin-top:16px;">This estimate uses the Mifflin-St Jeor equation, the same starting formula our dietitian uses. It doesn't know your medical history, food preferences, or what's realistic for your week though.</p>
-        <div class="callout" style="margin-top:24px;">
-          <p style="margin:0;">If you have diabetes, PCOD/PCOS, thyroid concerns, or are pregnant or breastfeeding, these numbers can be significantly off. Talk to a dietitian before using them to guide meal planning. No medicine or supplements are ever part of the plan.</p>
+        <div class="callout">
+          <p style="margin-bottom:12px;"><strong>Why a calculator is only a starting point:</strong></p>
+          <p>If you have diabetes, PCOD/PCOS, thyroid concerns, or are pregnant or breastfeeding, calorie formulas alone can be off. Your dietitian refines these numbers around your blood reports and daily schedule.</p>
         </div>
-        <a href="contact.html" class="btn btn-ghost" style="margin-top:24px;">Get a plan built for me</a>
       </div>
     </div>
   </div>
@@ -147,122 +149,92 @@
 <footer class="site">
   <div class="wrap">
     <div>
-      <h4 style="font-family: var(--serif); font-size:1.3rem; color:var(--white);">NutriExperts</h4>
-      <p style="color:#b9c4b2; font-size:0.9rem; max-width:32ch;">Nutrition guidance from a dedicated dietitian. No medicine, no supplements, just food that works for you.</p>
+      <h4 class="foot-brand">NutriExperts</h4>
+      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
     </div>
-    <div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="shop.html#plans">Diet plans</a>
+      <a href="shop.html#products">Products</a>
+      <a href="account.html#orders">Order tracking</a>
+    </div>
+    <div class="foot-col">
       <h4>Explore</h4>
-      <a href="programs.html">Programs</a>
-      <a href="calculator.html">Free tools</a>
-    </div>
-    <div>
-      <h4>Company</h4>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div>
-      <h4>Get started</h4>
-      <a href="contact.html">Book a consultation</a>
+      <a href="conditions.html">Conditions</a>
+      <a href="stories.html">Stories</a>
       <a href="calculator.html">Calorie calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Book consultation</a>
+      <a href="account.html">Client account</a>
     </div>
   </div>
   <div class="foot-bottom">© 2026 NutriExperts. This calculator provides estimates only and does not replace medical advice.</div>
 </footer>
 
-<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20know%20more" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20know%20more" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.36.617 4.66 1.79 6.685L2.667 29.333l6.817-1.787A13.28 13.28 0 0 0 16.004 29.333C23.368 29.333 29.34 23.36 29.34 16S23.368 2.667 16.004 2.667zm7.768 18.818c-.325.913-1.894 1.745-2.62 1.853-.672.1-1.522.142-2.456-.155-.566-.18-1.292-.419-2.22-.82-3.904-1.685-6.453-5.616-6.648-5.875-.195-.26-1.588-2.113-1.588-4.03s1.005-2.86 1.362-3.25c.357-.39.779-.487 1.038-.487.26 0 .52.002.747.013.24.012.561-.091.878.67.325.78 1.104 2.695 1.201 2.89.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.508-.585.682-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.17 2.7 1.491 1.33 2.747 1.742 3.137 1.937.39.195.617.163.844-.098.228-.26.974-1.137 1.234-1.527.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.662 1.267.39.195.65.293.747.455.098.163.098.943-.227 1.856z"/></svg>
+</a>
 
 <script>
 let unit = 'metric';
-let lastResult = null;
-
 function setUnit(u) {
   unit = u;
   document.getElementById('unit-metric').classList.toggle('active', u === 'metric');
   document.getElementById('unit-imperial').classList.toggle('active', u === 'imperial');
   document.getElementById('height-unit').textContent = u === 'metric' ? '(cm)' : '(in)';
   document.getElementById('weight-unit').textContent = u === 'metric' ? '(kg)' : '(lb)';
-  document.getElementById('height').placeholder = u === 'metric' ? '170' : '67';
-  document.getElementById('weight').placeholder = u === 'metric' ? '68' : '150';
 }
 
 function calculate() {
   const age = parseFloat(document.getElementById('age').value);
   const sex = document.getElementById('sex').value;
-  const heightEntered = parseFloat(document.getElementById('height').value);
-  const weightEntered = parseFloat(document.getElementById('weight').value);
-  let height = heightEntered;
-  let weight = weightEntered;
+  let height = parseFloat(document.getElementById('height').value);
+  let weight = parseFloat(document.getElementById('weight').value);
   const activity = parseFloat(document.getElementById('activity').value);
-  const activityLabel = document.getElementById('activity').selectedOptions[0].textContent;
   const goal = document.getElementById('goal').value;
+  const err = document.getElementById('calc-error');
 
-  if (!age || !height || !weight) {
-    alert('Please fill in age, height, and weight.');
+  if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+    err.textContent = 'Please enter valid positive numbers for age, height, and weight.';
+    err.classList.add('show');
     return;
   }
+  err.classList.remove('show');
 
   if (unit === 'imperial') {
-    height = height * 2.54;
-    weight = weight * 0.453592;
+    height *= 2.54;
+    weight *= 0.453592;
   }
 
-  let bmr = sex === 'male'
+  const bmr = sex === 'male'
     ? (10 * weight) + (6.25 * height) - (5 * age) + 5
     : (10 * weight) + (6.25 * height) - (5 * age) - 161;
 
   let tdee = bmr * activity;
   if (goal === 'lose') tdee -= 500;
   if (goal === 'gain') tdee += 350;
-  tdee = Math.round(tdee);
+  tdee = Math.max(1200, Math.round(tdee));
 
-  const heightM = height / 100;
-  const bmi = weight / (heightM * heightM);
-  const bmiRounded = bmi.toFixed(1);
+  const bmi = weight / Math.pow(height / 100, 2);
+  let bmiCat = 'Normal';
+  if (bmi < 18.5) bmiCat = 'Underweight';
+  else if (bmi >= 25 && bmi < 30) bmiCat = 'Overweight';
+  else if (bmi >= 30) bmiCat = 'Obese';
 
-  let bmiCategory = 'Normal';
-  if (bmi < 18.5) bmiCategory = 'Underweight';
-  else if (bmi >= 25 && bmi < 30) bmiCategory = 'Overweight';
-  else if (bmi >= 30) bmiCategory = 'Obese';
-
-  const protein = Math.round((tdee * 0.30) / 4);
-  const carbs = Math.round((tdee * 0.40) / 4);
-  const fat = Math.round((tdee * 0.30) / 9);
-
-  document.getElementById('calorie-out').textContent = tdee.toLocaleString();
-  document.getElementById('bmi-cat').textContent = 'BMI ' + bmiCategory;
-  document.getElementById('protein-out').textContent = protein + 'g';
-  document.getElementById('carbs-out').textContent = carbs + 'g';
-  document.getElementById('fat-out').textContent = fat + 'g';
-  document.getElementById('bmi-out').textContent = bmiRounded;
-
+  document.getElementById('calorie-out').textContent = tdee.toLocaleString('en-IN');
+  document.getElementById('bmi-cat').textContent = 'BMI: ' + bmiCat;
+  document.getElementById('protein-out').textContent = Math.round((tdee * 0.30) / 4) + 'g';
+  document.getElementById('carbs-out').textContent = Math.round((tdee * 0.40) / 4) + 'g';
+  document.getElementById('fat-out').textContent = Math.round((tdee * 0.30) / 9) + 'g';
+  document.getElementById('bmi-out').textContent = bmi.toFixed(1);
   document.getElementById('result').classList.add('show');
 
-  lastResult = {
-    tdee, bmiRounded, bmiCategory, protein, carbs, fat, age, sex, goal,
-    heightEntered, weightEntered,
-    heightUnit: unit === 'metric' ? 'cm' : 'in',
-    weightUnit: unit === 'metric' ? 'kg' : 'lb',
-    activityLabel
-  };
-}
-
-function sendToWhatsApp(e) {
-  e.preventDefault();
-  if (!lastResult) { alert('Please calculate your results first.'); return; }
-  const name = document.getElementById('lead-name').value || 'Not provided';
-  const phone = document.getElementById('lead-phone').value || 'Not provided';
-  const r = lastResult;
-  const msg = `Hi NutriExperts, I just used the BMI/calorie calculator.\n\n`
-    + `Name: ${name}\nPhone: ${phone}\n`
-    + `Age: ${r.age} | Sex: ${r.sex}\n`
-    + `Height: ${r.heightEntered} ${r.heightUnit}\n`
-    + `Weight: ${r.weightEntered} ${r.weightUnit}\n`
-    + `Activity level: ${r.activityLabel}\n`
-    + `Goal: ${r.goal}\n`
-    + `BMI: ${r.bmiRounded} (${r.bmiCategory})\n`
-    + `Estimated calories/day: ${r.tdee}\n`
-    + `Protein: ${r.protein}g | Carbs: ${r.carbs}g | Fat: ${r.fat}g\n\n`
-    + `I'd like a dietitian to review this.`;
-  openWhatsApp('919122770481', msg);
+  try {
+    localStorage.setItem('nutriexperts_last_calc', JSON.stringify({ tdee: tdee, bmi: bmi.toFixed(1) }));
+  } catch (e) {}
 }
 </script>
 

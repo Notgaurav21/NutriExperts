@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="glowWarm" cx="82%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#eb933b" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#1b6546" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#12221a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowSage" cx="18%" cy="78%" r="50%">
+      <stop offset="0%" stop-color="#44b57f" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#12221a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172c21"/>
+      <stop offset="50%" stop-color="#1e3c2d"/>
+      <stop offset="100%" stop-color="#101e17"/>
+    </linearGradient>
+    <linearGradient id="leafLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6bd49f" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#1b6546" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="leafWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2a352" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d97724" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bgBase)"/>
+  <rect width="1600" height="900" fill="url(#glowWarm)"/>
+  <rect width="1600" height="900" fill="url(#glowSage)"/>
+
+  <!-- Subtle editorial 4pt grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.045" stroke-width="1">
+    <line x1="200" y1="0" x2="200" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/>
+    <line x1="1400" y1="0" x2="1400" y2="900"/>
+    <line x1="0" y1="220" x2="1600" y2="220"/>
+    <line x1="0" y1="680" x2="1600" y2="680"/>
+  </g>
+
+  <!-- Botanical leaves & culinary ring silhouettes on right side -->
+  <g transform="translate(1060, 120)">
+    <circle cx="240" cy="300" r="240" fill="none" stroke="#eb933b" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="240" cy="300" r="184" fill="none" stroke="#6bd49f" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="8 8"/>
+    <circle cx="240" cy="300" r="120" fill="#1b6546" fill-opacity="0.18"/>
+  </g>
+
+  <!-- Organic botanical foliage paths -->
+  <path d="M1220,860 C1180,680 1270,510 1440,420 C1420,600 1350,760 1220,860 Z" fill="url(#leafLight)"/>
+  <path d="M1340,900 C1340,720 1450,570 1600,500 L1600,900 Z" fill="url(#leafWarm)"/>
+  <path d="M980,40 C1060,180 1210,240 1380,210 C1280,90 1130,30 980,40 Z" fill="url(#leafLight)"/>
+  <path d="M1320,0 C1340,140 1440,260 1600,310 L1600,0 Z" fill="url(#leafWarm)"/>
+
+  <!-- Fine spice & seed accent dots -->
+  <g fill="#f2a352" fill-opacity="0.32">
+    <circle cx="1140" cy="280" r="4"/>
+    <circle cx="1184" cy="312" r="3"/>
+    <circle cx="1410" cy="190" r="5"/>
+    <circle cx="1060" cy="610" r="3"/>
+    <circle cx="1290" cy="540" r="4"/>
+  </g>
+  <g fill="#6bd49f" fill-opacity="0.35">
+    <circle cx="960" cy="460" r="4"/>
+    <circle cx="1470" cy="420" r="3"/>
+    <circle cx="1120" cy="720" r="5"/>
+    <circle cx="280" cy="760" r="4"/>
+    <circle cx="340" cy="790" r="2.5"/>
+  </g>
+</svg>

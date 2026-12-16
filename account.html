@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Account &amp; Tracking | NutriExperts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-badge is-empty js-cart-count">0</span>
+      </button>
+      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <div class="more-menu-wrap">
+        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
+        <div class="more-dropdown" role="menu">
+          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
+            <span class="theme-label">Switch to Dark Mode</span>
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <hr class="more-divider">
+          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
+          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
+          <a href="shop.html#products" role="menuitem">Products</a>
+          <a href="account.html#orders" role="menuitem">Order Tracking</a>
+          <a href="contact.html" role="menuitem">Book Consultation</a>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="calculator.html">Calorie Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="account.html">Account &amp; Tracking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
+      <span class="theme-label">Switch to Dark Mode</span>
+    </button>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">Client account</p>
+    <h1>Sign in, track check-ins &amp; view orders.</h1>
+    <p class="lede">Sign in or create an account to manage your nutrition journey, check-ins, and orders.</p>
+  </div>
+</section>
+
+<!-- AUTH VIEW -->
+<section class="tight" id="auth-view">
+  <div class="wrap">
+    <div class="two-col">
+      <div class="card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+          <div class="field"><label for="login-email">Email</label><input type="email" id="login-email" required></div>
+          <div class="field"><label for="login-password">Password</label><div class="password-input-wrap"><input type="password" id="login-password" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('login-password', this)">Show</button></div></div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <p class="form-alert" id="login-alert" role="alert"></p>
+        </form>
+
+        <form id="signup-form" class="is-hidden" onsubmit="handleSignup(event)">
+          <div class="field-row">
+            <div class="field"><label for="su-name">Full name</label><input type="text" id="su-name" required></div>
+            <div class="field"><label for="su-phone">Phone / WhatsApp</label><input type="tel" id="su-phone" inputmode="tel" autocomplete="tel" pattern="\+?[0-9]{1,13}" maxlength="14" title="Enter up to 13 digits, with an optional + at the start." oninput="this.value = (this.value.startsWith('+') ? '+' : '') + this.value.replace(/\D/g, '').slice(0, 13)" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="su-email">Email</label><input type="email" id="su-email" required></div>
+            <div class="field"><label for="su-password">Password (6+ chars)</label><div class="password-input-wrap"><input type="password" id="su-password" minlength="6" required><button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility('su-password', this)">Show</button></div></div>
+          </div>
+          <div class="field">
+            <label for="su-goal">Primary goal</label>
+            <select id="su-goal">
+              <option value="Weight Management">Weight Management</option>
+              <option value="Diabetes, Thyroid, Gut & PCOD Care">Diabetes, Thyroid, Gut &amp; PCOD Care</option>
+              <option value="Sports Nutrition">Sports Nutrition</option>
+              <option value="Conceiving & Postpartum">Conceiving &amp; Postpartum</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="su-start-wt">Current weight (kg)</label><input type="number" id="su-start-wt" step="0.1" min="30" max="250" required></div>
+            <div class="field"><label for="su-target-wt">Target weight (kg)</label><input type="number" id="su-target-wt" step="0.1" min="30" max="250" required></div>
+          </div>
+          <button type="submit" class="btn btn-warm btn-full">Create Account</button>
+          <p class="form-alert" id="signup-alert" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="callout">
+        <p style="margin-bottom:12px;"><strong>How to get started:</strong></p>
+        <p>Already have an account? Enter your email and password, then select <strong>Sign In</strong>. New here? Choose <strong>Create Account</strong>, add your details, and set a password with at least 6 characters. Once signed in, you can record check-ins and view your orders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD VIEW -->
+<section class="tight is-hidden" id="dashboard-view">
+  <div class="wrap">
+    <div class="dash-topbar">
+      <div>
+        <p class="kicker" id="dash-goal-label">Program</p>
+        <h2 id="dash-welcome">Welcome back</h2>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="shop.html" class="btn btn-primary btn-sm">Open Shop</a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="handleLogout()">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:32px;">
+      <div class="dash-metric"><div class="dm-label">Current weight</div><div class="dm-val" id="dm-current-wt">—</div></div>
+      <div class="dash-metric"><div class="dm-label">Target weight</div><div class="dm-val" id="dm-target-wt">—</div></div>
+      <div class="dash-metric"><div class="dm-label">Calorie target</div><div class="dm-val" id="dm-calories">Calculate →</div></div>
+      <div class="dash-metric"><div class="dm-label">Orders</div><div class="dm-val" id="dm-orders-count">0</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 style="margin-bottom:8px;">Weight &amp; Habit Check-Ins</h3>
+        <p style="font-size:0.875rem;color:var(--ink-soft);" id="progress-caption">Log check-ins below.</p>
+        <div class="progress-track"><div class="progress-fill" id="goal-progress-fill"></div></div>
+
+        <form id="checkin-form" onsubmit="handleCheckin(event)" style="margin-top:20px;">
+          <div class="field-row">
+            <div class="field"><label for="ci-weight">Weight (kg)</label><input type="number" id="ci-weight" step="0.1" required></div>
+            <div class="field"><label for="ci-water">Water (litres)</label><input type="number" id="ci-water" step="0.5" value="2.5" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="ci-adherence">Meal status</label>
+              <select id="ci-adherence">
+                <option value="Followed full plan">Followed full plan</option>
+                <option value="Minor healthy swap">Minor healthy swap</option>
+                <option value="Dining out / travel">Dining out / travel</option>
+              </select>
+            </div>
+            <div class="field"><label for="ci-note">Note</label><input type="text" id="ci-note" placeholder="Optional note"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Save Check-In</button>
+        </form>
+
+        <ul class="checkin-list" id="checkin-list"></ul>
+      </div>
+
+      <div class="card" id="orders">
+        <h3 style="margin-bottom:8px;">Order &amp; Plan Tracking</h3>
+        <p style="font-size:0.875rem;color:var(--ink-soft);">Orders placed through the Cart appear here.</p>
+        <div class="order-list" id="order-list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4 class="foot-brand">NutriExperts</h4>
+      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="shop.html#plans">Diet plans</a>
+      <a href="shop.html#products">Products</a>
+      <a href="account.html#orders">Order tracking</a>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="conditions.html">Conditions</a>
+      <a href="stories.html">Stories</a>
+      <a href="calculator.html">Calorie calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Book consultation</a>
+      <a href="account.html">Client account</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 NutriExperts. Nutrition guidance provided does not replace medical advice.</div>
+</footer>
+
+<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20help%20with%20my%20account" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.36.617 4.66 1.79 6.685L2.667 29.333l6.817-1.787A13.28 13.28 0 0 0 16.004 29.333C23.368 29.333 29.34 23.36 29.34 16S23.368 2.667 16.004 2.667zm7.768 18.818c-.325.913-1.894 1.745-2.62 1.853-.672.1-1.522.142-2.456-.155-.566-.18-1.292-.419-2.22-.82-3.904-1.685-6.453-5.616-6.648-5.875-.195-.26-1.588-2.113-1.588-4.03s1.005-2.86 1.362-3.25c.357-.39.779-.487 1.038-.487.26 0 .52.002.747.013.24.012.561-.091.878.67.325.78 1.104 2.695 1.201 2.89.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.508-.585.682-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.17 2.7 1.491 1.33 2.747 1.742 3.137 1.937.39.195.617.163.844-.098.228-.26.974-1.137 1.234-1.527.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.662 1.267.39.195.65.293.747.455.098.163.098.943-.227 1.856z"/></svg>
+</a>
+
+<script>
+function togglePasswordVisibility(inputId, button) {
+  const input = document.getElementById(inputId);
+  const showing = input.type === 'password';
+  input.type = showing ? 'text' : 'password';
+  button.textContent = showing ? 'Hide' : 'Show';
+  button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+  button.setAttribute('aria-pressed', String(showing));
+}
+
+document.addEventListener('DOMContentLoaded', loadAccountState);
+
+function switchAuthTab(mode) {
+  const isLogin = mode === 'login';
+  document.getElementById('tab-login').classList.toggle('active', isLogin);
+  document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+  document.getElementById('login-form').classList.toggle('is-hidden', !isLogin);
+  document.getElementById('signup-form').classList.toggle('is-hidden', isLogin);
+}
+
+function showAlert(id, msg, ok) {
+  const el = document.getElementById(id);
+  el.textContent = msg || '';
+  el.className = 'form-alert' + (ok ? ' success' : '') + (msg ? ' show' : '');
+}
+
+async function handleLogin(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/api/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value
+      })
+    });
+    await syncAccountNav();
+    await loadAccountState();
+  } catch (err) {
+    showAlert('login-alert', err.message, false);
+  }
+}
+
+async function handleSignup(e) {
+  e.preventDefault();
+  try {
+    await apiFetch('/api/auth/signup', {
+      method: 'POST',
+      body: JSON.stringify({
+        name: document.getElementById('su-name').value.trim(),
+        phone: document.getElementById('su-phone').value.trim(),
+        email: document.getElementById('su-email').value.trim(),
+        password: document.getElementById('su-password').value,
+        goal: document.getElementById('su-goal').value,
+        startWeight: document.getElementById('su-start-wt').value,
+        targetWeight: document.getElementById('su-target-wt').value
+      })
+    });
+    await syncAccountNav();
+    await loadAccountState();
+  } catch (err) {
+    showAlert('signup-alert', err.message, false);
+  }
+}
+
+async function handleLogout() {
+  await apiFetch('/api/auth/logout', { method: 'POST' });
+  await syncAccountNav();
+  await loadAccountState();
+}
+
+async function loadAccountState() {
+  const authView = document.getElementById('auth-view');
+  const dashView = document.getElementById('dashboard-view');
+
+  let user = null;
+  try {
+    const me = await apiFetch('/api/auth/me');
+    user = me.user;
+  } catch (e) {
+    user = null;
+  }
+
+  if (!user) {
+    authView.classList.remove('is-hidden');
+    dashView.classList.add('is-hidden');
+    return;
+  }
+
+  authView.classList.add('is-hidden');
+  dashView.classList.remove('is-hidden');
+  document.getElementById('dash-goal-label').textContent = user.goal;
+  document.getElementById('dash-welcome').textContent = 'Welcome, ' + user.name;
+
+  const [ciData, ordData] = await Promise.all([
+    apiFetch('/api/checkins'),
+    apiFetch('/api/orders')
+  ]);
+
+  const checkins = ciData.checkins || [];
+  const orders = ordData.orders || [];
+
+  const startWt = Number(user.start_weight || (checkins[0] ? checkins[0].weight_kg : 0));
+  const currentWt = checkins.length ? Number(checkins[0].weight_kg) : startWt;
+  const targetWt = Number(user.target_weight || currentWt);
+
+  document.getElementById('dm-current-wt').textContent = currentWt ? currentWt + ' kg' : '—';
+  document.getElementById('dm-target-wt').textContent = targetWt ? targetWt + ' kg' : '—';
+  document.getElementById('dm-orders-count').textContent = String(orders.length);
+
+  try {
+    const calc = JSON.parse(localStorage.getItem('nutriexperts_last_calc') || 'null');
+    if (calc && calc.tdee) {
+      document.getElementById('dm-calories').textContent = calc.tdee.toLocaleString('en-IN') + ' kcal';
+    } else {
+      document.getElementById('dm-calories').innerHTML = '<a href="calculator.html" style="color:var(--accent);font-size:1rem;">Calculate →</a>';
+    }
+  } catch (e) {}
+
+  const totalDiff = Math.abs(startWt - targetWt);
+  const doneDiff = Math.abs(startWt - currentWt);
+  const pct = totalDiff > 0 ? Math.min(100, Math.max(4, Math.round((doneDiff / totalDiff) * 100))) : 0;
+  document.getElementById('goal-progress-fill').style.width = pct + '%';
+  document.getElementById('progress-caption').textContent =
+    startWt ? ('Start: ' + startWt + ' kg → Current: ' + currentWt + ' kg → Target: ' + targetWt + ' kg') : 'Log your first check-in below.';
+
+  const ciList = document.getElementById('checkin-list');
+  ciList.innerHTML = checkins.length
+    ? checkins.map(function (c) {
+        return '<li><div><strong>' + escapeHtml(c.date) + ' · ' + escapeHtml(String(c.weight_kg)) + ' kg</strong>'
+          + '<div style="font-size:0.875rem;color:var(--ink-soft);">' + escapeHtml(c.adherence) + ' · ' + escapeHtml(String(c.water_litres)) + 'L water' + (c.note ? ' · ' + escapeHtml(c.note) : '') + '</div></div>'
+          + '<button type="button" class="cart-remove" onclick="deleteCheckin(' + c.id + ')">Delete</button></li>';
+      }).join('')
+    : '<li><span>No check-ins logged yet.</span></li>';
+
+  const orderList = document.getElementById('order-list');
+  orderList.innerHTML = orders.length
+    ? orders.map(function (o) {
+        const itemsHtml = (o.items || []).map(function (it) {
+          return '<div>• ' + escapeHtml(it.item_name) + ' (' + escapeHtml(it.variant) + ') × ' + it.quantity + ' — ' + formatINR(it.unit_price_inr * it.quantity) + '</div>';
+        }).join('');
+        return '<div class="order-card">'
+          + '<div class="order-head"><strong>' + escapeHtml(o.order_code) + '</strong><span class="order-status">' + escapeHtml(o.status) + '</span></div>'
+          + '<div style="font-size:0.8125rem;color:var(--ink-soft);margin-bottom:8px;">Total: <strong>' + formatINR(o.total_inr) + '</strong></div>'
+          + '<div style="font-size:0.875rem;color:var(--ink-soft);">' + itemsHtml + '</div>'
+          + '</div>';
+      }).join('')
+    : '<div class="order-card">No orders yet. Visit the <a href="shop.html" style="color:var(--accent);font-weight:600;">Shop</a> to order a plan or product.</div>';
+}
+
+async function handleCheckin(e) {
+  e.preventDefault();
+  await apiFetch('/api/checkins', {
+    method: 'POST',
+    body: JSON.stringify({
+      weight: document.getElementById('ci-weight').value,
+      water: document.getElementById('ci-water').value,
+      adherence: document.getElementById('ci-adherence').value,
+      note: document.getElementById('ci-note').value.trim()
+    })
+  });
+  document.getElementById('checkin-form').reset();
+  await loadAccountState();
+}
+
+async function deleteCheckin(id) {
+  await apiFetch('/api/checkins/' + id, { method: 'DELETE' });
+  await loadAccountState();
+}
+</script>
+
+</body>
+</html>

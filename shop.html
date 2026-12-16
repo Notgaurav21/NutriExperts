@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Shop — Diet Plans &amp; Products | NutriExperts</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site">
+  <nav class="nav" aria-label="Primary navigation">
+    <a href="index.html" class="logo">
+      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" class="active">Shop</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-badge is-empty js-cart-count">0</span>
+      </button>
+      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+
+      <div class="more-menu-wrap">
+        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
+        <div class="more-dropdown" role="menu">
+          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
+            <span class="theme-label">Switch to Dark Mode</span>
+            <span class="theme-icon" aria-hidden="true">☾</span>
+          </button>
+          <hr class="more-divider">
+          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
+          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
+          <a href="shop.html#products" role="menuitem">Products</a>
+          <a href="account.html#orders" role="menuitem">Order Tracking</a>
+          <a href="contact.html" role="menuitem">Book Consultation</a>
+        </div>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
+      <li><a href="conditions.html">Conditions</a></li>
+      <li><a href="stories.html">Stories</a></li>
+      <li><a href="calculator.html">Calorie Calculator</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="account.html">Account &amp; Tracking</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
+      <span class="theme-label">Switch to Dark Mode</span>
+    </button>
+  </div>
+</div>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">NutriExperts Shop</p>
+    <h1>Diet plans and whole-food products.</h1>
+    <p class="lede">Choose a personalized dietitian plan or order our food-first kitchen essential. Everything is managed through one cart and tracked in your account.</p>
+  </div>
+</section>
+
+<!-- SECTION 1: DIET PLANS -->
+<section class="tight" id="plans">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="kicker">Section 1 · Diet Plans</p>
+        <h2>Personalized dietitian programs.</h2>
+      </div>
+      <div class="billing-toggle" role="group" aria-label="Billing period">
+        <button type="button" class="active" onclick="setBilling('monthly', this)">Monthly plan</button>
+        <button type="button" onclick="setBilling('quarterly', this)">3-Month savings</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:32px;">
+      <article class="plan-card featured js-buy-card"
+               data-item-id="plan-weight"
+               data-item-name="Weight Management Diet Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="Monthly Plan"
+               data-item-price="2500">
+        <div class="pc-top">
+          <span class="pc-idx">01</span>
+          <span class="pc-tag">Weight Management</span>
+        </div>
+        <h3>Weight Management</h3>
+        <p class="pc-desc">A calorie- and habit-based plan for sustainable loss or healthy gain, built around food you already buy and cook.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price" data-price-monthly="₹2,500" data-unit-monthly="/ month" data-num-monthly="2500" data-price-quarterly="₹7,000" data-unit-quarterly="/ 3 months" data-num-quarterly="7000">
+              <span class="price-val">₹2,500</span> <span class="per">/ month</span>
+            </div>
+            <div class="pc-save">or ₹7,000 for 3 months (save ₹500)</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="plan-card js-buy-card"
+               data-item-id="plan-clinical"
+               data-item-name="Diabetes, Thyroid, Gut & PCOD Diet Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="Monthly Plan"
+               data-item-price="2800">
+        <div class="pc-top">
+          <span class="pc-idx">02</span>
+          <span class="pc-tag">Clinical support</span>
+        </div>
+        <h3>Diabetes, Thyroid, Gut &amp; PCOD Care</h3>
+        <p class="pc-desc">Condition-aware meal planning that works alongside your doctor's treatment, not instead of it.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price" data-price-monthly="₹2,800" data-unit-monthly="/ month" data-num-monthly="2800" data-price-quarterly="₹8,000" data-unit-quarterly="/ 3 months" data-num-quarterly="8000">
+              <span class="price-val">₹2,800</span> <span class="per">/ month</span>
+            </div>
+            <div class="pc-save">or ₹8,000 for 3 months (save ₹400)</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="plan-card js-buy-card"
+               data-item-id="plan-sports"
+               data-item-name="Sports Nutrition Diet Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="Monthly Plan"
+               data-item-price="3000">
+        <div class="pc-top">
+          <span class="pc-idx">03</span>
+          <span class="pc-tag">Performance</span>
+        </div>
+        <h3>Sports Nutrition</h3>
+        <p class="pc-desc">Fueling, hydration, and recovery plans tuned to your training schedule using whole foods.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price" data-price-monthly="₹3,000" data-unit-monthly="/ month" data-num-monthly="3000" data-price-quarterly="₹8,500" data-unit-quarterly="/ 3 months" data-num-quarterly="8500">
+              <span class="price-val">₹3,000</span> <span class="per">/ month</span>
+            </div>
+            <div class="pc-save">or ₹8,500 for 3 months (save ₹500)</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="plan-card js-buy-card"
+               data-item-id="plan-maternal"
+               data-item-name="Conceiving & Postpartum 100-Day Plan"
+               data-item-category="Diet Plan"
+               data-item-variant="100-Day Program"
+               data-item-price="12000">
+        <div class="pc-top">
+          <span class="pc-idx">04</span>
+          <span class="pc-tag">100 days</span>
+        </div>
+        <h3>Conceiving &amp; Postpartum</h3>
+        <p class="pc-desc">A 100-day nutrient-focused plan for pregnancy planning or recovery after birth, coordinated with your OB.</p>
+        <hr class="pc-divider">
+        <div class="pc-bottom">
+          <div>
+            <div class="pc-price"><span class="price-val">₹12,000</span> <span class="per">/ 100 days</span></div>
+            <div class="pc-save">Complete 100-day guided care</div>
+          </div>
+          <div class="pc-actions">
+            <button type="button" class="btn btn-ghost btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="disclaimer">Clinical programs complement your physician's care and do not replace prescribed medication or medical diagnosis.</p>
+  </div>
+</section>
+
+<!-- SECTION 2: PRODUCTS (1 EDITABLE PLACEHOLDER + COMING SOON) -->
+<section class="tight section-alt" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Section 2 · Products</p>
+      <h2>Whole-food pantry essentials.</h2>
+      <p class="lede">Currently offering one curated product, with additional kitchen essentials coming soon.</p>
+    </div>
+
+    <div class="product-showcase">
+      <!-- EDIT PRODUCT PLACEHOLDER HERE -->
+      <article class="product-card-main js-buy-card"
+               data-item-id="prod-1"
+               data-item-name="Pet Mitra Digestive Care"
+               data-item-category="Product"
+               data-item-variant="250 g Jar"
+               data-item-price="799">
+        <div class="product-media">
+          <img src="assets/product1.jpg"
+               alt="Pet Mitra Digestive Care 250 g jar"
+               data-label="assets/product1.jpg"
+               data-icon="🌾"
+               data-sub="Edit product photo in shop.html"
+               onerror="imgFallback(this)">
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Available now · 250 g jar</span>
+          <h3>Pet Mitra Digestive Care</h3>
+          <p style="color:var(--ink-soft);font-size:0.9375rem;">A 100% vegetarian Ayurvedic blend made with eight botanicals and minerals. The label describes it as supporting healthy digestion and helping with gas and bloating.</p>
+          <ul class="product-specs">
+            <li>250 g jar · serving size approximately 8.33 g</li>
+            <li>Label lists ajwain, cumin, fennel, fenugreek, black seed, haritaki, hing, and rock salt</li>
+            <li>Label states 0% preservatives; use as directed on the package</li>
+          </ul>
+          <div class="product-price-row">
+            <span class="product-price">₹799</span>
+            <span class="product-pack">250 g jar</span>
+          </div>
+          <div class="product-actions">
+            <div class="field" style="width:80px;margin:0;">
+              <input type="number" class="js-qty-input" value="1" min="1" max="20" aria-label="Quantity">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="handleCardCartAction(this, false)">Add to Cart</button>
+            <button type="button" class="btn btn-warm btn-sm" onclick="handleCardCartAction(this, true)">Buy Now</button>
+          </div>
+        </div>
+      </article>
+
+      <aside class="product-coming-soon">
+        <div>
+          <span class="product-tag" style="color:var(--warm);">More coming soon</span>
+          <h3 style="margin-bottom:8px;">More products coming soon</h3>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- UPI PAYMENT -->
+<section class="tight">
+  <div class="wrap">
+    <div class="two-col" style="align-items:center;">
+      <div>
+        <p class="kicker">Payment</p>
+        <h2>Pay via UPI</h2>
+        <p class="lede" style="margin-top:12px;">Place your order in the cart first to generate an Order ID for tracking, then scan or pay to the UPI ID below.</p>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;">
+          <code style="padding:8px 12px;background:var(--surface-alt);border:1px solid var(--border);border-radius:4px;font-weight:700;">7209391717@axl</code>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="copyUpiId('7209391717@axl', this)">Copy UPI ID</button>
+        </div>
+      </div>
+      <div class="card" style="max-width:240px;padding:16px;">
+        <img src="assets/qr2.jpeg" alt="UPI QR code" data-label="assets/qr2.jpeg" data-icon="📱" onerror="imgFallback(this)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div>
+      <h4 class="foot-brand">NutriExperts</h4>
+      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="shop.html#plans">Diet plans</a>
+      <a href="shop.html#products">Products</a>
+      <a href="account.html#orders">Order tracking</a>
+    </div>
+    <div class="foot-col">
+      <h4>Explore</h4>
+      <a href="conditions.html">Conditions</a>
+      <a href="stories.html">Stories</a>
+      <a href="calculator.html">Calorie calculator</a>
+    </div>
+    <div class="foot-col">
+      <h4>Connect</h4>
+      <a href="about.html">About us</a>
+      <a href="contact.html">Book consultation</a>
+      <a href="account.html">Client account</a>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 NutriExperts. Nutrition guidance provided does not replace medical advice.</div>
+</footer>
+
+<a href="https://wa.me/919122770481?text=Hi%20NutriExperts%2C%20I%27d%20like%20to%20know%20more" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.36.617 4.66 1.79 6.685L2.667 29.333l6.817-1.787A13.28 13.28 0 0 0 16.004 29.333C23.368 29.333 29.34 23.36 29.34 16S23.368 2.667 16.004 2.667zm7.768 18.818c-.325.913-1.894 1.745-2.62 1.853-.672.1-1.522.142-2.456-.155-.566-.18-1.292-.419-2.22-.82-3.904-1.685-6.453-5.616-6.648-5.875-.195-.26-1.588-2.113-1.588-4.03s1.005-2.86 1.362-3.25c.357-.39.779-.487 1.038-.487.26 0 .52.002.747.013.24.012.561-.091.878.67.325.78 1.104 2.695 1.201 2.89.098.195.163.422.033.682-.13.26-.195.422-.39.65-.195.227-.41.508-.585.682-.195.195-.398.406-.171.796.227.39 1.01 1.667 2.17 2.7 1.491 1.33 2.747 1.742 3.137 1.937.39.195.617.163.844-.098.228-.26.974-1.137 1.234-1.527.26-.39.52-.325.877-.195.357.13 2.273 1.072 2.662 1.267.39.195.65.293.747.455.098.163.098.943-.227 1.856z"/></svg>
+</a>
+
+</body>
+</html>
