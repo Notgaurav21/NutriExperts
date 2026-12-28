@@ -98,12 +98,37 @@ async function syncAccountNav() {
     currentUserCache = null;
   }
 
+  renderAccountLinks(currentUserCache);
+}
+
+function renderAccountLinks(user) {
   document.querySelectorAll('.js-account-link').forEach(function (el) {
-    if (currentUserCache && currentUserCache.name) {
-      el.textContent = currentUserCache.name.split(' ')[0] + ' · Account';
-    } else {
+    el.replaceChildren();
+    el.classList.remove('has-profile-avatar');
+    el.removeAttribute('aria-label');
+    if (!user || !user.name) {
       el.textContent = 'Sign in';
+      return;
     }
+    let profile = {};
+    try {
+      if (user.id != null) profile = JSON.parse(localStorage.getItem('nutriexperts_profile_' + user.id) || '{}') || {};
+    } catch (e) {}
+    const name = profile.name || user.name;
+    const avatar = document.createElement('span');
+    avatar.className = 'nav-profile-avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    if (profile.photo) {
+      const img = document.createElement('img');
+      img.src = profile.photo;
+      img.alt = '';
+      avatar.appendChild(img);
+    } else {
+      avatar.textContent = name.trim().split(/\s+/).slice(0, 2).map(part => part[0].toUpperCase()).join('');
+    }
+    el.classList.add('has-profile-avatar');
+    el.setAttribute('aria-label', 'My profile, ' + name);
+    el.appendChild(avatar);
   });
 }
 

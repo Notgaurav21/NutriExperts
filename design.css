@@ -84,6 +84,13 @@ header.site { background: var(--header-bg); backdrop-filter: none; -webkit-backd
 .nav-links a:hover, .nav-links a[aria-current="page"], .nav-account:hover, .nav-more:hover { color: var(--accent); }
 .nav-links a[aria-current="page"] { border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
 .nav-actions { gap: 12px; }
+.nav-account.has-profile-avatar { display: inline-flex; align-items: center; border-radius: 50%; }
+.nav-profile-avatar {
+  display: grid; place-items: center; width: 40px; height: 40px;
+  overflow: hidden; border-radius: 50%; border: 1px solid var(--border-strong);
+  background: var(--surface-tint); color: var(--accent); font-weight: 600;
+}
+.nav-profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .cart-link { display: inline-flex; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; }
 .cart-link svg { width: 24px; height: 24px; }
 .cart-badge, .cart-badge.is-empty { color: var(--accent); background: var(--surface-tint); font-size: .8125rem; font-weight: 600; }
@@ -370,4 +377,89 @@ footer.site .foot-bottom { border-color: var(--border); }
   .plan-timeline .plan-card:focus-within .pc-desc {
     animation: plan-details-in .25s ease both;
   }
+}
+
+/* Team and story placeholders keep the same rhythm as real content. */
+.team-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px; align-items: stretch; margin-top: 24px;
+}
+.team-grid .dietitian-card { margin: 0 !important; max-width: none !important; min-width: 0; }
+.team-photo-placeholder {
+  display: grid; place-items: center; aspect-ratio: 4 / 5;
+  border: 1px dashed var(--border-strong); border-radius: 8px;
+  background: var(--surface-alt); color: var(--ink-muted); font-weight: 600;
+}
+.story-photo-placeholder {
+  display: grid; place-items: center; min-height: 160px; aspect-ratio: 4 / 3;
+  background: var(--surface-alt); color: var(--ink-muted); border-bottom: 1px dashed var(--border-strong);
+}
+
+/* Profile details and editing share one responsive layout. */
+.profile-panel {
+  padding: clamp(20px, 3vw, 32px); margin-bottom: 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+}
+.profile-header { display: flex; align-items: center; gap: 16px; }
+.profile-heading { flex: 1; min-width: 0; }
+.profile-heading h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; }
+.profile-heading #profile-summary { margin-top: 4px; color: var(--ink-soft); }
+.profile-details {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin: 24px 0 0;
+}
+.profile-details > div {
+  padding: 16px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-alt); overflow-wrap: anywhere;
+}
+.profile-details dt { color: var(--ink-soft); font-size: .875rem; font-weight: 600; }
+.profile-details dd { margin: 6px 0 0; color: var(--ink); font-weight: 600; }
+.profile-panel:has(#profile-form:not([hidden])) .profile-details { display: none; }
+.profile-panel form:not([hidden]) {
+  border-top: 1px solid var(--border); padding-top: 20px; margin-top: 24px;
+}
+.profile-panel form h3 { margin: 0 0 16px; }
+.profile-panel .field { margin-bottom: 16px; }
+.profile-panel .field small { color: var(--ink-soft); }
+.profile-panel .profile-note { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 20px; }
+@media (max-width: 900px) {
+  .team-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .team-grid { gap: 16px; }
+  .team-grid .dietitian-card { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .profile-panel { padding: 16px; }
+  .profile-header { gap: 12px; flex-wrap: wrap; }
+  .profile-avatar { width: 56px; height: 56px; flex-basis: 56px; }
+  .profile-header #profile-edit { margin-left: 0; width: 100%; }
+  .profile-details { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 16px; }
+  .profile-details > div { padding: 12px; }
+  .profile-actions { flex-direction: column; }
+  .profile-actions .btn { width: 100%; min-height: 44px; }
+  .account-workspace .account-nav { gap: 8px; }
+  .account-workspace .account-nav a { padding: 8px 12px; }
+}
+
+.home-client-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-client-gallery .transform-image-single img,
+#stories-list .transform-image-single img { object-fit: contain; }
+
+.about-hero > .wrap { grid-template-columns: minmax(0, 1fr) minmax(200px, 320px); gap: 12px 40px; }
+.about-hero .group-preview {
+  width: 100%; border: 0; border-radius: 50%; background: transparent;
+}
+.about-hero .group-preview img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.team-grid .dietitian-card h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; line-height: 1.25; }
+.team-grid .dietitian-card p { color: var(--ink-soft); font-size: 1rem; line-height: 1.6; }
+.team-grid .dietitian-card .dietitian-role { color: var(--warm); font-size: .9375rem; font-weight: 600; }
+.team-grid .tag-list { margin-top: 12px; }
+@media (max-width: 760px) {
+  .about-hero > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .about-hero > .wrap > .group-preview { grid-column: 1; grid-row: auto; width: min(220px, 100%); margin-top: 12px; }
+}
+@media (max-width: 900px) {
+  .home-client-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .home-client-gallery { grid-template-columns: minmax(0, 1fr); }
 }

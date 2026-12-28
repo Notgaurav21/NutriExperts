@@ -14,6 +14,9 @@
     initials.hidden = !!saved.photo;
     initials.textContent = (saved.name || 'Client').trim().split(/\s+/).slice(0, 2).map(part => part[0].toUpperCase()).join('');
     byId('profile-summary').textContent = [saved.name, saved.age ? 'Age ' + saved.age : '', saved.preference].filter(Boolean).join(' · ');
+    byId('profile-detail-name').textContent = saved.name || 'Not set';
+    byId('profile-detail-age').textContent = saved.age || 'Not set';
+    byId('profile-detail-preference').textContent = saved.preference || 'Not set';
     byId('dash-welcome').textContent = 'Welcome, ' + saved.name;
   }
 
@@ -88,6 +91,7 @@
       }
       saved = next;
       render();
+      if (typeof renderAccountLinks === 'function') renderAccountLinks(currentUserCache);
       close();
       byId('profile-status').textContent = 'Profile saved on this device.';
     });

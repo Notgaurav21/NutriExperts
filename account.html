@@ -118,13 +118,19 @@
       </div>
     </div>
 
-    <section class="card profile-panel" id="profile" aria-labelledby="profile-title">
+    <section class="profile-panel" id="profile" aria-labelledby="profile-title">
       <div class="profile-header">
         <div class="profile-avatar"><img id="profile-image" alt="Profile photo" hidden><span id="profile-initials" aria-hidden="true"></span></div>
-        <div><p class="kicker">Client details</p><h2 id="profile-title">My profile</h2><p id="profile-summary">Your personal preferences</p></div>
-        <button type="button" class="btn btn-ghost btn-sm" id="profile-edit">Edit profile</button>
+        <div class="profile-heading"><p class="kicker">Personal details</p><h2 id="profile-title">My profile</h2><p id="profile-summary">Your personal preferences</p></div>
+        <button type="button" class="btn btn-ghost" id="profile-edit">Edit profile</button>
       </div>
+      <dl class="profile-details">
+        <div><dt>Display name</dt><dd id="profile-detail-name">—</dd></div>
+        <div><dt>Age</dt><dd id="profile-detail-age">Not set</dd></div>
+        <div><dt>Meal preference</dt><dd id="profile-detail-preference">Not set</dd></div>
+      </dl>
       <form id="profile-form" hidden>
+        <h3>Edit personal details</h3>
         <div class="field-row">
           <div class="field"><label for="profile-name">Display name</label><input id="profile-name" maxlength="80" required></div>
           <div class="field"><label for="profile-age">Age</label><input id="profile-age" type="number" min="1" max="120" step="1"></div>
