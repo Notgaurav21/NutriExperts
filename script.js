@@ -21,29 +21,12 @@
 const CART_KEY = 'nutriexperts_cart';
 
 function imgFallback(img) {
-  const label = img.getAttribute('data-label') || 'Add image';
-  const icon = img.getAttribute('data-icon') || '\uD83D\uDDBC\uFE0F';
-  const sub = img.getAttribute('data-sub') || '';
-
   const box = document.createElement('div');
   box.className = 'placeholder-box';
-
-  const iconEl = document.createElement('span');
-  iconEl.className = 'ph-icon';
-  iconEl.textContent = icon;
-  box.appendChild(iconEl);
-
   const labelEl = document.createElement('span');
   labelEl.className = 'ph-label';
-  labelEl.textContent = label;
+  labelEl.textContent = img.alt ? img.alt + ' — image unavailable' : 'Image unavailable';
   box.appendChild(labelEl);
-
-  if (sub) {
-    const subEl = document.createElement('span');
-    subEl.className = 'ph-sub';
-    subEl.textContent = sub;
-    box.appendChild(subEl);
-  }
 
   img.replaceWith(box);
 }
@@ -72,6 +55,7 @@ function toggleTheme() {
   document.documentElement.setAttribute('data-theme', next);
   try { localStorage.setItem('nutriexperts_theme', next); } catch (e) {}
   updateThemeLabels();
+  closeMoreMenus();
 }
 
 function updateThemeLabels() {
@@ -195,6 +179,7 @@ function renderCartBadge() {
 function injectCartUI() {
   if (document.getElementById('cart-drawer')) return;
 
+  if (!document.getElementById('cart-body')) {
   const drawer = document.createElement('div');
   drawer.className = 'cart-drawer';
   drawer.id = 'cart-drawer';
@@ -210,6 +195,7 @@ function injectCartUI() {
     + '  <div class="cart-checkout-box" id="cart-checkout-box"></div>'
     + '</aside>';
   document.body.appendChild(drawer);
+  }
 
   const toast = document.createElement('div');
   toast.className = 'cart-toast';
@@ -231,12 +217,12 @@ function showCartToast(msg) {
 }
 
 function openCartDrawer() {
-  const drawer = document.getElementById('cart-drawer');
-  if (!drawer) return;
+  if (!document.body.classList.contains('cart-page')) {
+    window.location.href = 'cart.html';
+    return;
+  }
   renderCartDrawer();
-  drawer.classList.add('is-open');
-  drawer.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('cart-open');
+  document.getElementById('cart-body')?.scrollIntoView({ behavior: 'smooth' });
 }
 
 function closeCartDrawer() {
@@ -251,6 +237,12 @@ function renderCartDrawer() {
   const body = document.getElementById('cart-body');
   const footer = document.getElementById('cart-checkout-box');
   if (!body || !footer) return;
+
+  const draft = {};
+  ['co-name', 'co-phone', 'co-email', 'co-notes'].forEach(function (id) {
+    const field = document.getElementById(id);
+    if (field) draft[id] = field.value;
+  });
 
   const cart = getCart();
   if (!cart.length) {
@@ -303,6 +295,10 @@ function renderCartDrawer() {
     + '</div>';
 
   body.innerHTML = html;
+  Object.keys(draft).forEach(function (id) {
+    const field = document.getElementById(id);
+    if (field) field.value = draft[id];
+  });
   footer.innerHTML = ''
     + '<div class="cart-total-row"><span>Total payable</span><span style="font-family:var(--serif);font-size:1.5rem;">' + formatINR(subtotal) + '</span></div>'
     + '<div style="display:grid;gap:8px;">'
@@ -322,9 +318,22 @@ async function submitCartOrder() {
   const alertEl = document.getElementById('checkout-alert');
   const btn = document.getElementById('co-submit-btn');
 
-  if (!customerName || !customerPhone) {
-    alertEl.textContent = 'Please enter your name and phone number.';
-    alertEl.className = 'form-alert show';
+  let firstInvalid = null;
+  const nameField = document.getElementById('co-name');
+  const phoneField = document.getElementById('co-phone');
+  const emailField = document.getElementById('co-email');
+  if (!customerName) { showFieldError(nameField, 'Enter your full name.'); firstInvalid = nameField; }
+  else clearFieldError(nameField);
+  if (customerPhone.replace(/\D/g, '').length < 7 || customerPhone.replace(/\D/g, '').length > 15) {
+    showFieldError(phoneField, 'Enter a phone number containing 7 to 15 digits.');
+    firstInvalid = firstInvalid || phoneField;
+  } else clearFieldError(phoneField);
+  if (!emailField.validity.valid) {
+    showFieldError(emailField, 'Enter an email address such as name@example.com.');
+    firstInvalid = firstInvalid || emailField;
+  } else clearFieldError(emailField);
+  if (firstInvalid) {
+    firstInvalid.focus();
     return;
   }
 
@@ -444,12 +453,85 @@ function escapeAttr(str) {
   return escapeHtml(str).replace(/'/g, '&#39;');
 }
 
+function showFieldError(field, reason) {
+  if (!field) return;
+  const container = field.closest('.field') || field.parentElement;
+  const errorId = (field.id || 'input') + '-error';
+  let error = document.getElementById(errorId);
+  if (!error) {
+    error = document.createElement('p');
+    error.id = errorId;
+    error.className = 'field-error';
+    error.setAttribute('role', 'alert');
+    container.appendChild(error);
+  }
+  error.textContent = reason;
+  field.setAttribute('aria-invalid', 'true');
+  const descriptions = (field.getAttribute('aria-describedby') || '').split(' ').filter(Boolean);
+  if (!descriptions.includes(errorId)) descriptions.push(errorId);
+  field.setAttribute('aria-describedby', descriptions.join(' '));
+}
+
+function clearFieldError(field) {
+  const errorId = (field.id || 'input') + '-error';
+  document.getElementById(errorId)?.remove();
+  field.removeAttribute('aria-invalid');
+  const descriptions = (field.getAttribute('aria-describedby') || '').split(' ').filter(function (id) { return id && id !== errorId; });
+  if (descriptions.length) field.setAttribute('aria-describedby', descriptions.join(' '));
+  else field.removeAttribute('aria-describedby');
+}
+
+function inputErrorReason(field) {
+  const v = field.validity;
+  if (v.badInput) return 'Enter a valid number.';
+  if (v.valueMissing) return 'This field is required.';
+  if (v.typeMismatch && field.type === 'email') return 'Enter an email address such as name@example.com.';
+  if (v.tooShort) return 'Enter at least ' + field.minLength + ' characters.';
+  if (v.tooLong) return 'Use no more than ' + field.maxLength + ' characters.';
+  if (v.rangeUnderflow) return 'Enter a value of at least ' + field.min + '.';
+  if (v.rangeOverflow) return 'Enter a value no greater than ' + field.max + '.';
+  if (v.stepMismatch) return 'Use an increment of ' + field.step + '.';
+  if (v.patternMismatch) return field.title || 'Use the requested format.';
+  return field.validationMessage || 'Check this value and try again.';
+}
+
 /* ---------- Init ---------- */
 document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('invalid', function (event) {
+    const field = event.target;
+    if (field.matches('input, select, textarea')) showFieldError(field, inputErrorReason(field));
+  }, true);
+  document.addEventListener('input', function (event) {
+    const field = event.target;
+    if (field.matches('input, select, textarea') && field.getAttribute('aria-invalid') === 'true' && field.validity.valid) clearFieldError(field);
+  });
   updateThemeLabels();
   injectCartUI();
   renderCartBadge();
   syncAccountNav();
+  if (document.body.classList.contains('cart-page')) {
+    renderCartDrawer();
+    syncAccountNav().then(renderCartDrawer);
+  }
+
+  document.querySelectorAll('.js-buy-card[data-item-id]').forEach(addDetailLink);
+  if (document.querySelector('#products .product-card-main') && document.getElementById('shop')) {
+    syncHomeProduct();
+  }
+  const shopSearch = document.getElementById('shop-search');
+  if (shopSearch) {
+    shopSearch.addEventListener('input', function () {
+      const query = shopSearch.value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll('.shop-page .js-buy-card').forEach(function (card) {
+        const match = !query || (card.textContent + ' ' + card.dataset.itemName).toLowerCase().includes(query);
+        card.classList.toggle('is-hidden', !match);
+        if (match) count++;
+      });
+      document.querySelector('.shop-page .product-coming-soon')?.classList.toggle('is-hidden', Boolean(query));
+      document.getElementById('shop-search-status').textContent = query ? count + ' matching items' : '';
+    });
+  }
 
   const toggle = document.querySelector('.nav-toggle');
   const drawer = document.getElementById('mobile-drawer');
@@ -485,3 +567,49 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+function addDetailLink(card) {
+  const title = card.querySelector('h3');
+  if (!title || card.querySelector('.detail-link')) return;
+  const link = document.createElement('a');
+  link.className = 'detail-link';
+  link.href = 'details.html?id=' + encodeURIComponent(card.dataset.itemId);
+  link.textContent = card.dataset.itemCategory === 'Diet Plan' ? 'View diet details →' : 'View product details →';
+  title.insertAdjacentElement('afterend', link);
+}
+
+async function syncHomeProduct() {
+  try {
+    const response = await fetch('shop.html');
+    if (!response.ok) return;
+    const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const current = document.querySelector('#products .product-card-main');
+    const source = Array.from(doc.querySelectorAll('.product-card-main')).find(function (card) {
+      return card.dataset.itemId === current?.dataset.itemId;
+    });
+    if (!current || !source) return;
+    const replacement = source.cloneNode(true);
+    addDetailLink(replacement);
+    current.replaceWith(replacement);
+  } catch (err) {}
+}
+
+// Reveal content as it enters the viewport, without hiding it if motion is disabled.
+(function enhancePageMotion() {
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const cards = document.querySelectorAll('.section-head, .plan-card, .product-card-main, .transform-card, .dietitian-card, .condition-card');
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('reveal-shown');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0 });
+
+  cards.forEach(function (card) {
+    if (card.getBoundingClientRect().top <= window.innerHeight) return;
+    card.classList.add('reveal-pending');
+    observer.observe(card);
+  });
+})();

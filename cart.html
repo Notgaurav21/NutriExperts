@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart | NutriExperts</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="cart-page">
+<header class="site">
+  <nav class="nav" aria-label="Primary navigation">
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
+    <div class="nav-actions">
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
+      <div class="more-menu-wrap">
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+        </div>
+      </div>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
+<main class="wrap cart-page-layout">
+  <div class="cart-intro"><div class="section-head"><p class="kicker">Checkout</p><h1>Your cart</h1><p class="lede">Review your selections and enter your details to place an order.</p></div>
+    <figure class="page-preview"><img src="assets/product1.jpg" alt="Preview of Pet Mitra Digestive Care"></figure>
+  </div>
+  <div class="cart-page-grid">
+    <section class="card"><h2>Selected items</h2><div id="cart-body" class="cart-page-body"></div>
+      <a class="btn btn-ghost btn-sm" href="shop.html">Continue shopping</a>
+    </section>
+    <aside class="card cart-page-summary"><h2>Order summary</h2><div id="cart-checkout-box"></div></aside>
+  </div>
+</main>
+<footer class="site"><div class="wrap foot-bottom">© 2026 NutriExperts</div></footer>
+</body>
+</html>

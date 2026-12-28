@@ -63,3 +63,13 @@ CREATE TABLE IF NOT EXISTS consultations (
 
 CREATE INDEX IF NOT EXISTS idx_orders_user_email ON orders(customer_email);
 CREATE INDEX IF NOT EXISTS idx_checkins_user_date ON checkins(user_id, checkin_date DESC);
+
+CREATE TABLE IF NOT EXISTS item_reviews (
+  id SERIAL PRIMARY KEY,
+  item_id TEXT NOT NULL,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+  body TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (item_id, user_id)
+);

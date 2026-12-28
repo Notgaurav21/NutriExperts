@@ -5,80 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Contact &amp; Book Consultation | NutriExperts</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="nav" aria-label="Primary navigation">
-    <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-badge is-empty js-cart-count">0</span>
-      </button>
-      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
       <div class="more-menu-wrap">
-        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
-        <div class="more-dropdown" role="menu">
-          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
-            <span class="theme-label">Switch to Dark Mode</span>
-            <span class="theme-icon" aria-hidden="true">☾</span>
-          </button>
-          <hr class="more-divider">
-          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
-          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
-          <a href="shop.html#products" role="menuitem">Products</a>
-          <a href="account.html#orders" role="menuitem">Order Tracking</a>
-          <a href="contact.html" role="menuitem">Book Consultation</a>
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
         </div>
       </div>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
-
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <div class="mobile-drawer-panel">
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="calculator.html">Calorie Calculator</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="account.html">Account &amp; Tracking</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
-      <span class="theme-label">Switch to Dark Mode</span>
-    </button>
-  </div>
-</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
 
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Consultation</p>
     <h1>Book a call with a dietitian.</h1>
-    <p class="lede">Submit your details below to save a consultation request, or message us directly on WhatsApp.</p>
+    <p class="lede">Sign in to your account or share your consultation details on WhatsApp.</p>
+    <figure class="page-preview portrait-preview"><img src="assets/dietitian.jpg" alt="Preview of your dietitian"></figure>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap">
     <div class="two-col">
-      <form class="card" id="consultation-form" onsubmit="submitConsultation(event)">
+      <form class="card" id="consultation-form" onsubmit="event.preventDefault(); sendContactToWhatsApp()">
         <div class="field-row">
           <div class="field"><label for="name">Full name</label><input type="text" id="name" placeholder="Your name" required></div>
           <div class="field"><label for="phone">Phone number</label><input type="tel" id="phone" placeholder="+91 98765 43210" required></div>
@@ -105,7 +73,7 @@
           <textarea id="message" placeholder="Share your health goal, schedule, or questions."></textarea>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-          <button type="submit" class="btn btn-primary" id="consult-btn">Request Consultation</button>
+          <a class="btn btn-primary" href="account.html">Sign in / Login</a>
           <button type="button" class="btn btn-warm" onclick="sendContactToWhatsApp()">Send via WhatsApp</button>
         </div>
         <p class="form-alert" id="contact-alert" role="alert"></p>
@@ -114,7 +82,7 @@
       <div>
         <ul class="info-list">
           <li><strong>Phone (Primary)</strong><a href="tel:+919122770481">+91 91227 70481</a></li>
-          <li><strong>Phone (Arpana)</strong><a href="tel:+917283077204">+91 72830 77204</a></li>
+          <li><strong>Phone (Secondary)</strong><a href="tel:+917283077204">+91 72830 77204</a></li>
           <li><strong>Email</strong><a href="mailto:nutriexperts17@gmail.com">nutriexperts17@gmail.com</a></li>
           <li><strong>Address</strong>Kartik Oraon Chowk, LS-96 Harmu, Ranchi, Jharkhand</li>
         </ul>
@@ -127,7 +95,7 @@
   <div class="wrap">
     <div>
       <h4 class="foot-brand">NutriExperts</h4>
-      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+      <p class="foot-desc">Clinical nutrition consultations and personalized diet plans from NutriExperts.</p>
     </div>
     <div class="foot-col">
       <h4>Shop</h4>

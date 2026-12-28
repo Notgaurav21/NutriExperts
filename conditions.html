@@ -5,73 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Conditions We Support | NutriExperts</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="nav" aria-label="Primary navigation">
-    <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="conditions.html" class="active">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html">Shop</a></li><li><a href="conditions.html" aria-current="page">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-badge is-empty js-cart-count">0</span>
-      </button>
-      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
       <div class="more-menu-wrap">
-        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
-        <div class="more-dropdown" role="menu">
-          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
-            <span class="theme-label">Switch to Dark Mode</span>
-            <span class="theme-icon" aria-hidden="true">☾</span>
-          </button>
-          <hr class="more-divider">
-          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
-          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
-          <a href="shop.html#products" role="menuitem">Products</a>
-          <a href="account.html#orders" role="menuitem">Order Tracking</a>
-          <a href="contact.html" role="menuitem">Book Consultation</a>
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
         </div>
       </div>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
-
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <div class="mobile-drawer-panel">
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="calculator.html">Calorie Calculator</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="account.html">Account &amp; Tracking</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
-      <span class="theme-label">Switch to Dark Mode</span>
-    </button>
-  </div>
-</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
 
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Clinical nutrition</p>
     <h1>Condition-aware meal planning that complements your doctor's care.</h1>
     <p class="lede">We build food-first schedules around your blood markers, medication timings, and daily routine—without supplements or crash restrictions.</p>
+    <figure class="page-preview food-preview"><img src="assets/nutrition-balanced-plate.jpg" alt="Colorful vegetable and quinoa salad on a plate"></figure>
   </div>
 </section>
 
@@ -164,7 +132,7 @@
   <div class="wrap">
     <div>
       <h4 class="foot-brand">NutriExperts</h4>
-      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+      <p class="foot-desc">Clinical nutrition consultations and personalized diet plans from NutriExperts.</p>
     </div>
     <div class="foot-col">
       <h4>Shop</h4>

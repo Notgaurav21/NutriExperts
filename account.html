@@ -5,73 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Account &amp; Tracking | NutriExperts</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script src="script.js" defer></script>
+  <script src="profile.js" defer></script>
 </head>
-<body>
+<body class="account-page">
 
 <header class="site">
   <nav class="nav" aria-label="Primary navigation">
-    <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-badge is-empty js-cart-count">0</span>
-      </button>
-      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
       <div class="more-menu-wrap">
-        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
-        <div class="more-dropdown" role="menu">
-          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
-            <span class="theme-label">Switch to Dark Mode</span>
-            <span class="theme-icon" aria-hidden="true">☾</span>
-          </button>
-          <hr class="more-divider">
-          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
-          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
-          <a href="shop.html#products" role="menuitem">Products</a>
-          <a href="account.html#orders" role="menuitem">Order Tracking</a>
-          <a href="contact.html" role="menuitem">Book Consultation</a>
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
         </div>
       </div>
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
-
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <div class="mobile-drawer-panel">
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="calculator.html">Calorie Calculator</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="account.html">Account &amp; Tracking</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
-      <span class="theme-label">Switch to Dark Mode</span>
-    </button>
-  </div>
-</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
 
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">Client account</p>
-    <h1>Sign in, track check-ins &amp; view orders.</h1>
-    <p class="lede">Sign in or create an account to manage your nutrition journey, check-ins, and orders.</p>
+    <h1>Your nutrition workspace.</h1>
+    <p class="lede">Sign in to follow your progress, log check-ins, and see your orders.</p>
+    <figure class="page-preview food-preview"><img src="assets/food5.jpeg" alt="Preview of a meal from the NutriExperts gallery"></figure>
   </div>
 </section>
 
@@ -119,7 +88,9 @@
         </form>
       </div>
 
-      <div class="callout">
+      <div class="callout account-intro">
+        <p class="kicker">Your workspace</p>
+        <h2>Everything in one place.</h2>
         <p style="margin-bottom:12px;"><strong>How to get started:</strong></p>
         <p>Already have an account? Enter your email and password, then select <strong>Sign In</strong>. New here? Choose <strong>Create Account</strong>, add your details, and set a password with at least 6 characters. Once signed in, you can record check-ins and view your orders.</p>
       </div>
@@ -130,7 +101,13 @@
 <!-- DASHBOARD VIEW -->
 <section class="tight is-hidden" id="dashboard-view">
   <div class="wrap">
-    <div class="dash-topbar">
+    <div class="account-workspace">
+    <nav class="account-nav" aria-label="Account sections">
+      <p class="kicker">Your account</p>
+      <a href="#overview">Overview</a><a href="#profile">My profile</a><a href="#progress">Progress &amp; check-ins</a><a href="#orders">Orders</a>
+    </nav>
+    <div class="account-content">
+    <div class="dash-topbar" id="overview">
       <div>
         <p class="kicker" id="dash-goal-label">Program</p>
         <h2 id="dash-welcome">Welcome back</h2>
@@ -141,6 +118,25 @@
       </div>
     </div>
 
+    <section class="card profile-panel" id="profile" aria-labelledby="profile-title">
+      <div class="profile-header">
+        <div class="profile-avatar"><img id="profile-image" alt="Profile photo" hidden><span id="profile-initials" aria-hidden="true"></span></div>
+        <div><p class="kicker">Client details</p><h2 id="profile-title">My profile</h2><p id="profile-summary">Your personal preferences</p></div>
+        <button type="button" class="btn btn-ghost btn-sm" id="profile-edit">Edit profile</button>
+      </div>
+      <form id="profile-form" hidden>
+        <div class="field-row">
+          <div class="field"><label for="profile-name">Display name</label><input id="profile-name" maxlength="80" required></div>
+          <div class="field"><label for="profile-age">Age</label><input id="profile-age" type="number" min="1" max="120" step="1"></div>
+        </div>
+        <div class="field"><label for="profile-photo">Profile photo</label><input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp"><small>Choose a JPG, PNG or WebP image up to 5 MB.</small></div>
+        <div class="field"><label for="profile-preference">Meal preference</label><select id="profile-preference"><option value="">No preference set</option><option>Vegetarian</option><option>Vegan</option><option>Eggetarian</option><option>Non-vegetarian</option></select></div>
+        <div class="profile-actions"><button class="btn btn-primary" type="submit">Save profile</button><button class="btn btn-ghost" type="button" id="profile-cancel">Cancel</button><button class="btn btn-ghost" type="button" id="profile-remove-photo">Remove photo</button></div>
+      </form>
+      <p class="profile-note">Profile edits are saved in this browser on this device.</p>
+      <p id="profile-status" role="status" aria-live="polite"></p>
+    </section>
+
     <div class="grid-4" style="margin-bottom:32px;">
       <div class="dash-metric"><div class="dm-label">Current weight</div><div class="dm-val" id="dm-current-wt">—</div></div>
       <div class="dash-metric"><div class="dm-label">Target weight</div><div class="dm-val" id="dm-target-wt">—</div></div>
@@ -148,8 +144,8 @@
       <div class="dash-metric"><div class="dm-label">Orders</div><div class="dm-val" id="dm-orders-count">0</div></div>
     </div>
 
-    <div class="two-col">
-      <div class="card">
+    <div class="account-panels">
+      <div class="card" id="progress">
         <h3 style="margin-bottom:8px;">Weight &amp; Habit Check-Ins</h3>
         <p style="font-size:0.875rem;color:var(--ink-soft);" id="progress-caption">Log check-ins below.</p>
         <div class="progress-track"><div class="progress-fill" id="goal-progress-fill"></div></div>
@@ -182,6 +178,8 @@
         <div class="order-list" id="order-list"></div>
       </div>
     </div>
+    </div>
+    </div>
   </div>
 </section>
 
@@ -189,7 +187,7 @@
   <div class="wrap">
     <div>
       <h4 class="foot-brand">NutriExperts</h4>
-      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+      <p class="foot-desc">Clinical nutrition consultations and personalized diet plans from NutriExperts.</p>
     </div>
     <div class="foot-col">
       <h4>Shop</h4>
@@ -301,15 +299,20 @@ async function loadAccountState() {
   }
 
   if (!user) {
+    document.body.classList.remove('account-signed-in');
+    document.querySelector('.page-hero .lede').textContent = 'Sign in to follow your progress, log check-ins, and see your orders.';
     authView.classList.remove('is-hidden');
     dashView.classList.add('is-hidden');
     return;
   }
 
   authView.classList.add('is-hidden');
+  document.body.classList.add('account-signed-in');
+  document.querySelector('.page-hero .lede').textContent = 'Follow your progress, log check-ins, and see your orders.';
   dashView.classList.remove('is-hidden');
   document.getElementById('dash-goal-label').textContent = user.goal;
   document.getElementById('dash-welcome').textContent = 'Welcome, ' + user.name;
+  if (window.showClientProfile) window.showClientProfile(user);
 
   const [ciData, ordData] = await Promise.all([
     apiFetch('/api/checkins'),

@@ -5,103 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>NutriExperts | Clinical Dietitians &amp; Food-First Nutrition</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 
 <header class="site">
   <nav class="nav" aria-label="Primary navigation">
-    <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img"
-           data-label="assets/logo.png" data-icon="🥗"
-           onerror="imgFallback(this)">
-    </a>
-
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="shop.html">Shop</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-badge is-empty js-cart-count">0</span>
-      </button>
-      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
-
-      <!-- Right-side Three-Dot Menu -->
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
       <div class="more-menu-wrap">
-        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
-        <div class="more-dropdown" role="menu">
-          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
-            <span class="theme-label">Switch to Dark Mode</span>
-            <span class="theme-icon" aria-hidden="true">☾</span>
-          </button>
-          <hr class="more-divider">
-          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
-          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
-          <a href="shop.html#products" role="menuitem">Products</a>
-          <a href="account.html#orders" role="menuitem">Order Tracking</a>
-          <a href="contact.html" role="menuitem">Book Consultation</a>
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
         </div>
       </div>
-
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
-
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <div class="mobile-drawer-panel">
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="calculator.html">Calorie Calculator</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="account.html">Account &amp; Tracking</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
-      <span class="theme-label">Switch to Dark Mode</span>
-    </button>
-  </div>
-</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
 
 <!-- HERO (Left-aligned, clean, no sample meal card, no fake numbers) -->
-<section class="hero">
+<section class="hero home-hero">
   <div class="wrap">
     <div class="hero-inner">
-      <p class="kicker">Personal clinical nutrition</p>
-      <h1>Eat real Indian food. Work directly with a dietitian.</h1>
-      <p class="lede">NutriExperts builds practical meal plans around your health goals, medical conditions, and home kitchen—with zero medicine, zero supplements, and regular weekly check-ins.</p>
+      <p class="kicker">Clinical nutrition · Ranchi &amp; online</p>
+      <h1>Nutrition care for your everyday kitchen.</h1>
+      <p class="lede">Work with a clinical dietitian on meal plans built around your goals, your health needs, and the food you already cook.</p>
       <div class="hero-actions">
-        <a href="shop.html" class="btn btn-primary">Explore Shop</a>
-        <a href="contact.html" class="btn btn-ghost">Book Consultation</a>
-      </div>
-      <div class="hero-pillars">
-        <div class="hero-pillar">
-          <strong>1-on-1 Dietitian</strong>
-          <span>Tailored plans with regular follow-ups</span>
-        </div>
-        <div class="hero-pillar">
-          <strong>Home-Kitchen Friendly</strong>
-          <span>Built around dal, roti, rice &amp; sabzi</span>
-        </div>
-        <div class="hero-pillar">
-          <strong>No Medicine or Shakes</strong>
-          <span>100% whole-food habit guidance</span>
-        </div>
+        <a href="shop.html#plans" class="btn btn-primary">Explore diet plans</a>
+        <a href="account.html" class="btn btn-ghost">Sign in / Login</a>
       </div>
     </div>
+    <figure class="hero-portrait">
+      <img src="assets/dietitian.jpg" alt="Dt. Arpana Rani in the NutriExperts clinic">
+      <figcaption><span>Dt. Arpana Rani</span><span>Clinical nutrition</span></figcaption>
+    </figure>
   </div>
 </section>
 
@@ -111,7 +59,7 @@
     <div class="section-head-row">
       <div class="section-head">
         <p class="kicker">Diet Plans</p>
-        <h2>Structured programs for your goal.</h2>
+        <h2>Diet plans for your goals</h2>
       </div>
       <div class="billing-toggle" role="group" aria-label="Billing period">
         <button type="button" class="active" onclick="setBilling('monthly', this)">Monthly</button>
@@ -119,13 +67,14 @@
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:32px;">
+    <div class="plan-timeline" style="margin-top:32px;">
       <article class="plan-card featured js-buy-card"
                data-item-id="plan-weight"
                data-item-name="Weight Management Diet Plan"
                data-item-category="Diet Plan"
                data-item-variant="Monthly Plan"
                data-item-price="2500">
+        <img class="home-plan-thumb" src="assets/nutrition-rice-bowl.jpg" alt="" loading="lazy">
         <div class="pc-top">
           <span class="pc-idx">01</span>
           <span class="pc-tag">Weight Management</span>
@@ -153,6 +102,7 @@
                data-item-category="Diet Plan"
                data-item-variant="Monthly Plan"
                data-item-price="2800">
+        <img class="home-plan-thumb" src="assets/plan-clinical.jpg" alt="" loading="lazy">
         <div class="pc-top">
           <span class="pc-idx">02</span>
           <span class="pc-tag">Clinical Care</span>
@@ -184,8 +134,8 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Products</p>
-      <h2>Thoughtful care for everyday digestion.</h2>
-      <p class="lede">Meet Pet Mitra Digestive Care, a vegetarian botanical blend. More thoughtfully selected wellness essentials are on the way.</p>
+      <h2>Pet Mitra Digestive Care</h2>
+      <p class="lede">Explore Pet Mitra Digestive Care, a vegetarian botanical blend. View the product details and pricing below.</p>
     </div>
 
     <div class="product-showcase">
@@ -227,15 +177,12 @@
       </article>
 
       <aside class="product-coming-soon">
-        <div class="coming-soon-art" aria-hidden="true"><span>✦</span><span>🌿</span><span>✦</span></div>
+
         <div class="coming-soon-copy">
-          <span class="coming-soon-label">A little more goodness is on the way</span>
-          <h3>New essentials, coming soon.</h3>
-          <p>We’re curating a small range of useful additions for your everyday wellness routine.</p>
-          <ul class="coming-soon-list">
-            <li><strong>Thoughtfully chosen</strong><span>Useful, everyday wellness picks</span></li>
-            <li><strong>Worth the wait</strong><span>Details will appear here when ready</span></li>
-          </ul>
+          <span class="coming-soon-label">Product catalogue</span>
+          <h3>More products coming soon</h3>
+          <p>New products will appear here when they are available.</p>
+
         </div>
       </aside>
     </div>
@@ -247,7 +194,7 @@
   <div class="wrap">
     <div class="section-head">
       <p class="kicker">Your Dietitian</p>
-      <h2>Guided by real clinical experience.</h2>
+      <h2>Meet your dietitian</h2>
     </div>
     <div class="dietitian-card" style="margin-top:24px;max-width:680px;">
       <div class="dietitian-photo-wrap">
@@ -265,20 +212,20 @@
 <section class="tight section-alt">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Everyday Meals</p>
-      <h2>Real plates from client kitchens.</h2>
+      <p class="kicker">Client journeys</p>
+      <h2>Client progress stories</h2>
     </div>
-    <div class="grid-3" style="margin-top:24px;">
-      <div class="food-item food-item-lg">
-        <img src="assets/food-1.jpg" alt="Vegetable poha with cucumber and curd" data-label="assets/food-1.jpg" onerror="imgFallback(this)">
-      </div>
-      <div class="food-item food-item-lg">
-        <img src="assets/food-2.jpg" alt="Besan chilla with mint chutney and cucumber" data-label="assets/food-2.jpg" onerror="imgFallback(this)">
-      </div>
-      <div class="food-item food-item-lg">
-        <img src="assets/food-3.jpg" alt="Idli dosa sambar balanced meal" data-label="assets/food-3.jpg" onerror="imgFallback(this)">
-      </div>
+    <div class="client-gallery" style="margin-top:24px;">
+      <figure class="transform-card">
+        <div class="transform-image-single"><img src="assets/client 1.jpg" alt="Roma Singh's shared before and after progress story"></div>
+        <figcaption class="transform-meta"><h3>Roma Singh</h3><p class="result">5.5 kg in 46 days, as shown in her story</p></figcaption>
+      </figure>
+      <figure class="transform-card">
+        <div class="transform-image-single"><img src="assets/client 2.jpg" alt="Nitya Yadav's shared before and after progress story"></div>
+        <figcaption class="transform-meta"><h3>Nitya Yadav</h3><p class="result">8 kg in 70 days, as shown in her story</p></figcaption>
+      </figure>
     </div>
+    <p class="product-note">Individual results vary. <a href="stories.html">Explore client stories and meals</a>.</p>
   </div>
 </section>
 
@@ -286,7 +233,7 @@
   <div class="wrap">
     <div>
       <h4 class="foot-brand">NutriExperts</h4>
-      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+      <p class="foot-desc">Clinical nutrition consultations and personalized diet plans from NutriExperts.</p>
     </div>
     <div class="foot-col">
       <h4>Shop</h4>

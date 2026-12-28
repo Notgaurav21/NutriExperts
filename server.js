@@ -340,6 +340,40 @@ app.post('/api/consultations', requireDb, async (req, res) => {
   }
 });
 
+/* ---------- Item reviews ---------- */
+const reviewItems = new Set(['prod-1', 'plan-weight', 'plan-clinical', 'plan-sports', 'plan-maternal']);
+
+app.get('/api/reviews/:itemId', requireDb, async (req, res) => {
+  if (!reviewItems.has(req.params.itemId)) return res.status(404).json({ error: 'Item not found.' });
+  try {
+    const result = await pool.query(
+      `SELECT r.id, r.rating, r.body, r.created_at, split_part(u.name, ' ', 1) AS name
+       FROM item_reviews r JOIN users u ON u.id = r.user_id
+       WHERE r.item_id = $1 ORDER BY r.created_at DESC`, [req.params.itemId]);
+    res.json({ reviews: result.rows });
+  } catch (err) {
+    res.status(500).json({ error: 'Could not load reviews.' });
+  }
+});
+
+app.post('/api/reviews/:itemId', requireDb, requireAuth, async (req, res) => {
+  const rating = Number(req.body?.rating);
+  const body = typeof req.body?.body === 'string' ? req.body.body.trim() : '';
+  if (!reviewItems.has(req.params.itemId)) return res.status(404).json({ error: 'Item not found.' });
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5 || !body || body.length > 1500) {
+    return res.status(400).json({ error: 'Choose a rating and enter a review of up to 1500 characters.' });
+  }
+  try {
+    await pool.query(
+      `INSERT INTO item_reviews (item_id, user_id, rating, body) VALUES ($1, $2, $3, $4)
+       ON CONFLICT (item_id, user_id) DO UPDATE SET rating = EXCLUDED.rating, body = EXCLUDED.body, created_at = NOW()`,
+      [req.params.itemId, req.user.userId, rating, body]);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: 'Could not save your review.' });
+  }
+});
+
 /* ---------- Startup ---------- */
 ensureSchema()
   .then(() => {

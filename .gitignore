@@ -29,3 +29,7 @@ dist/
 build/
 coverage/
 .neon
+
+# Local AI skills and tool-generated skill copies
+/.agents/
+**/skills/

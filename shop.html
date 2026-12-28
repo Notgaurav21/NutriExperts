@@ -5,77 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Shop — Diet Plans &amp; Products | NutriExperts</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="shop-page">
 
 <header class="site">
   <nav class="nav" aria-label="Primary navigation">
-    <a href="index.html" class="logo">
-      <img src="assets/logo.png" alt="NutriExperts Logo" class="logo-img" data-label="assets/logo.png" data-icon="🥗" onerror="imgFallback(this)">
-    </a>
-
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html" class="active">Shop</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul>
-
+    <a class="brand" href="index.html" aria-label="NutriExperts home"><img class="brand-logo" src="assets/logo-nav.png" alt="NutriExperts"></a>
+    <ul class="nav-links"><li><a href="shop.html" aria-current="page">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li></ul>
     <div class="nav-actions">
-      <button type="button" class="icon-btn" onclick="openCartDrawer()" aria-label="Open cart">
-        <span aria-hidden="true">🛒</span>
-        <span class="cart-badge is-empty js-cart-count">0</span>
-      </button>
-      <a href="account.html" class="icon-btn js-account-link">Sign in</a>
-
+      <a class="nav-account js-account-link" href="account.html">Sign in</a>
+      <a class="cart-link" href="cart.html" aria-label="View cart"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2 12h12l2-9H6M9 20h.01M18 20h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cart-badge is-empty js-cart-count">0</span></a>
       <div class="more-menu-wrap">
-        <button type="button" class="icon-btn more-menu-btn" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-haspopup="true" aria-label="More options">⋮</button>
-        <div class="more-dropdown" role="menu">
-          <button type="button" class="js-theme-toggle" onclick="toggleTheme()" role="menuitem">
-            <span class="theme-label">Switch to Dark Mode</span>
-            <span class="theme-icon" aria-hidden="true">☾</span>
-          </button>
-          <hr class="more-divider">
-          <a href="calculator.html" role="menuitem">Calorie &amp; BMI Calculator</a>
-          <a href="shop.html#plans" role="menuitem">Diet Plans</a>
-          <a href="shop.html#products" role="menuitem">Products</a>
-          <a href="account.html#orders" role="menuitem">Order Tracking</a>
-          <a href="contact.html" role="menuitem">Book Consultation</a>
+        <button class="nav-more more-menu-btn" type="button" onclick="toggleMoreMenu(this)" aria-expanded="false" aria-label="More options">More</button>
+        <div class="more-dropdown">
+          <a href="calculator.html">Calorie calculator</a><a href="contact.html">Book a consultation</a>
+          <button class="js-theme-toggle" type="button" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
         </div>
       </div>
-
-      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn-primary nav-book" href="contact.html">Book a call</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
     </div>
   </nav>
 </header>
-
-<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-  <div class="mobile-drawer-panel">
-    <ul class="mobile-nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="shop.html">Shop (Plans &amp; Products)</a></li>
-      <li><a href="conditions.html">Conditions</a></li>
-      <li><a href="stories.html">Stories</a></li>
-      <li><a href="calculator.html">Calorie Calculator</a></li>
-      <li><a href="about.html">About</a></li>
-      <li><a href="account.html">Account &amp; Tracking</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-    <button type="button" class="btn btn-ghost btn-full js-theme-toggle" onclick="toggleTheme()">
-      <span class="theme-label">Switch to Dark Mode</span>
-    </button>
-  </div>
-</div>
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"><div class="mobile-drawer-panel">
+  <ul class="mobile-nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li><a href="conditions.html">Conditions</a></li><li><a href="stories.html">Stories</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Calorie calculator</a></li><li><a href="contact.html">Book a consultation</a></li><li><a href="account.html">My account</a></li><li><a href="cart.html">Cart</a></li></ul>
+  <button type="button" class="btn btn-ghost js-theme-toggle" onclick="toggleTheme()"><span class="theme-label">Switch to Dark Mode</span></button>
+</div></div>
 
 <section class="page-hero">
   <div class="wrap">
     <p class="kicker">NutriExperts Shop</p>
-    <h1>Diet plans and whole-food products.</h1>
-    <p class="lede">Choose a personalized dietitian plan or order our food-first kitchen essential. Everything is managed through one cart and tracked in your account.</p>
+    <h1>Shop plans and wellness products.</h1>
+    <p class="lede">Explore dietitian programs and products, compare details, and manage your orders in one place.</p>
+    <figure class="page-preview"><img src="assets/product1.jpg" alt="Preview of Pet Mitra Digestive Care"></figure>
+    <nav class="shop-categories" aria-label="Shop categories"><a href="#plans">Diet plans</a><a href="#products">Products</a><a href="cart.html">View cart</a></nav>
+    <div class="shop-search"><label for="shop-search">Search the shop</label><input id="shop-search" type="search" placeholder="Search plans or products"><p id="shop-search-status" role="status"></p></div>
   </div>
 </section>
 
@@ -84,7 +50,7 @@
   <div class="wrap">
     <div class="section-head-row">
       <div class="section-head">
-        <p class="kicker">Section 1 · Diet Plans</p>
+        <p class="kicker">Diet plans</p>
         <h2>Personalized dietitian programs.</h2>
       </div>
       <div class="billing-toggle" role="group" aria-label="Billing period">
@@ -93,13 +59,14 @@
       </div>
     </div>
 
-    <div class="grid-2" style="margin-top:32px;">
+    <div class="plan-timeline" style="margin-top:32px;">
       <article class="plan-card featured js-buy-card"
                data-item-id="plan-weight"
                data-item-name="Weight Management Diet Plan"
                data-item-category="Diet Plan"
                data-item-variant="Monthly Plan"
                data-item-price="2500">
+        <img class="plan-thumb" src="assets/nutrition-rice-bowl.jpg" alt="">
         <div class="pc-top">
           <span class="pc-idx">01</span>
           <span class="pc-tag">Weight Management</span>
@@ -127,6 +94,7 @@
                data-item-category="Diet Plan"
                data-item-variant="Monthly Plan"
                data-item-price="2800">
+        <img class="plan-thumb" src="assets/plan-clinical.jpg" alt="" loading="lazy">
         <div class="pc-top">
           <span class="pc-idx">02</span>
           <span class="pc-tag">Clinical support</span>
@@ -154,6 +122,7 @@
                data-item-category="Diet Plan"
                data-item-variant="Monthly Plan"
                data-item-price="3000">
+        <img class="plan-thumb" src="assets/plan-sports.jpg" alt="" loading="lazy">
         <div class="pc-top">
           <span class="pc-idx">03</span>
           <span class="pc-tag">Performance</span>
@@ -181,6 +150,7 @@
                data-item-category="Diet Plan"
                data-item-variant="100-Day Program"
                data-item-price="12000">
+        <img class="plan-thumb" src="assets/plan-breakfast.jpg" alt="" loading="lazy">
         <div class="pc-top">
           <span class="pc-idx">04</span>
           <span class="pc-tag">100 days</span>
@@ -209,9 +179,9 @@
 <section class="tight section-alt" id="products">
   <div class="wrap">
     <div class="section-head">
-      <p class="kicker">Section 2 · Products</p>
+      <p class="kicker">Products</p>
       <h2>Thoughtful care for everyday digestion.</h2>
-      <p class="lede">Meet Pet Mitra Digestive Care, a vegetarian botanical blend. More thoughtfully selected wellness essentials are on the way.</p>
+      <p class="lede">Explore Pet Mitra Digestive Care, a vegetarian botanical blend. View the product details and pricing below.</p>
     </div>
 
     <div class="product-showcase">
@@ -234,12 +204,12 @@
           <h3>Pet Mitra Digestive Care</h3>
           <p class="product-description">A 100% vegetarian Ayurvedic blend featuring traditional ingredients. The product label says it supports healthy digestion and helps relieve gas and bloating.</p>
           <ul class="product-specs">
-            <li>250 g jar · label serving size approximately 8.33 g</li>
+            <li>250 g jar</li>
             <li>Ajwain, cumin, fennel, fenugreek, black seed, haritaki, asafoetida and rock salt</li>
-            <li>Vegetarian · label states 0% preservatives</li>
+            <li>Vegetarian</li>
           </ul>
           <div class="product-price-row">
-            <span class="product-price">₹799</span>
+            <span class="product-price">₹1199</span>
             <span class="product-pack">MRP · inclusive of taxes</span>
           </div>
           <p class="product-note">Follow the directions on the package. This product is not a substitute for medical advice or prescribed treatment.</p>
@@ -254,15 +224,12 @@
       </article>
 
       <aside class="product-coming-soon">
-        <div class="coming-soon-art" aria-hidden="true"><span>✦</span><span>🌿</span><span>✦</span></div>
+
         <div class="coming-soon-copy">
-          <span class="coming-soon-label">A little more goodness is on the way</span>
-          <h3>New essentials, coming soon.</h3>
-          <p>We’re curating a small range of useful additions for your everyday wellness routine.</p>
-          <ul class="coming-soon-list">
-            <li><strong>Thoughtfully chosen</strong><span>Useful, everyday wellness picks</span></li>
-            <li><strong>Worth the wait</strong><span>Details will appear here when ready</span></li>
-          </ul>
+          <span class="coming-soon-label">Product catalogue</span>
+          <h3>More products coming soon</h3>
+          <p>New products will appear here when they are available.</p>
+
         </div>
       </aside>
     </div>
@@ -293,7 +260,7 @@
   <div class="wrap">
     <div>
       <h4 class="foot-brand">NutriExperts</h4>
-      <p class="foot-desc">Food-first nutrition guidance from a clinical dietitian. No medicine, no supplements.</p>
+      <p class="foot-desc">Clinical nutrition consultations and personalized diet plans from NutriExperts.</p>
     </div>
     <div class="foot-col">
       <h4>Shop</h4>
